@@ -38,14 +38,14 @@
 </head>
 <body>
 <x-dc>
-<helmet><script src="./theme.js?v=20261224"></script><script src="./support-colors.js"></script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&amp;display=swap">
+<helmet><script src="./theme.js?v=20261224b"></script><script src="./support-colors.js"></script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&amp;display=swap">
 <template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#111111"></rect><text x="50" y="62" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="34" fill="#F5F5F5">TN</text><rect x="30" y="70" width="10" height="3" fill="#E53935"></rect></svg></template>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<script src="./content.js?v=20261224"></script>
+<script src="./content.js?v=20261224b"></script>
 <script src="./assets.js"></script>
 <script src="./image-slot.js"></script>
-<script src="./cursor.js?v=20261224"></script>
+<script src="./cursor.js?v=20261224b"></script>
 <script src="./tiny-worlds.js"></script>
 <script src="./play3d.js"></script>
 <script src="./color-image-lab.js"></script>
@@ -99,9 +99,12 @@ a:hover{color:var(--pf-accent)}
   <video preload="none" muted="" data-pf-asset="assets/logo/logo-light.svg" src="assets/logo/logo-light.svg"></video>
   <video preload="none" muted="" data-pf-asset="assets/logo/logo-dark.svg" src="assets/logo/logo-dark.svg"></video>
   <video preload="none" muted="" data-pf-asset="assets/images/instax/01-station.jpg" src="assets/images/instax/01-station.jpg"></video>
-  <video preload="none" muted="" data-pf-asset="assets/images/instax/02-stone-wall.jpg" src="assets/images/instax/02-stone-wall.jpg"></video>
   <video preload="none" muted="" data-pf-asset="assets/images/instax/03-desk.jpg" src="assets/images/instax/03-desk.jpg"></video>
+  <video preload="none" muted="" data-pf-asset="assets/images/about-illustrated.jpg" src="assets/images/about-illustrated.jpg"></video>
   <video preload="none" muted="" data-pf-asset="assets/images/instax/04-cat-piano.jpg" src="assets/images/instax/04-cat-piano.jpg"></video>
+  <video preload="none" muted="" data-pf-asset="assets/images/instax/05-coffee.jpg" src="assets/images/instax/05-coffee.jpg"></video>
+  <video preload="none" muted="" data-pf-asset="assets/images/instax/06-iguana.jpg" src="assets/images/instax/06-iguana.jpg"></video>
+  <video preload="none" muted="" data-pf-asset="assets/images/instax/07-uxvn-fest.jpg" src="assets/images/instax/07-uxvn-fest.jpg"></video>
   <video preload="none" muted="" data-pf-asset="assets/images/site/about-portrait-cutout.png" src="assets/images/site/about-portrait-cutout.png"></video>
   <video preload="none" muted="" data-pf-asset="assets/projects/lumin/documents-cover.jpg" src="assets/projects/lumin/documents-cover.jpg"></video>
   <video preload="none" muted="" data-pf-asset="assets/projects/lumin/home-cover.jpg" src="assets/projects/lumin/home-cover.jpg"></video>
@@ -487,23 +490,18 @@ a:hover{color:var(--pf-accent)}
       <section style="max-width:1200px;margin:0 auto;padding:clamp(40px,6vw,88px) clamp(20px,4vw,48px) clamp(72px,9vw,128px);display:flex;flex-direction:column;gap:clamp(40px,5vw,72px)">
         <div style="display:flex;justify-content:space-between;gap:16px;padding-top:14px;font-family:var(--pf-mono);font-size:12px;font-weight:400;letter-spacing:0.02em;text-transform:uppercase"><span style="color:var(--pf-muted)">About</span><span style="color:var(--pf-muted)">{{ person.fullName }}</span></div>
         <h1 style="margin:0;font-family:var(--pf-sans);font-weight:700;font-size:clamp(36px,5vw,64px);line-height:1.08;letter-spacing:-0.04em;max-width:16ch;text-wrap:balance">{{ person.aboutHeadline }}</h1>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:48px 72px;align-items:start">
-          <figure style="margin:0;display:flex;flex-direction:column;gap:14px;max-width:440px">
+        <div style="display:grid;grid-template-columns:{{ introCols }};gap:40px clamp(48px,7vw,104px);align-items:start">
+          <figure style="margin:0;display:flex;flex-direction:column;gap:14px;width:100%;max-width:{{ introPic }}">
             <div style="position:relative;width:100%;aspect-ratio:4/5;border-radius:2px;overflow:hidden;isolation:isolate">
-              <sc-for list="{{ pbLayers }}" as="l" hint-placeholder-count="1">
-                <div data-pb-layer="{{ l.i }}" aria-hidden="true" style="position:absolute;inset:0;overflow:hidden;pointer-events:none;background:var(--pf-pb-{{ l.id }});clip-path:{{ l.clip }};-webkit-clip-path:{{ l.clip }}">
-                  <sc-for list="{{ l.items }}" as="e" hint-placeholder-count="0">
-                    <span style="position:absolute;left:{{ e.x }}%;top:{{ e.y }}%;font-size:{{ e.s }}px;line-height:1;opacity:var(--pf-pb-emoji-op);transform:translate(-50%,-50%) rotate({{ e.r }}deg);user-select:none">{{ e.ch }}</span>
-                  </sc-for>
-                </div>
-              </sc-for>
+              <div aria-hidden="true" style="position:absolute;inset:0;background:var(--pf-pb-primary-50)"></div>
               <img src="assets/images/site/about-portrait-cutout.png" alt="Portrait of {{ person.name }}" width="495" height="880" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 75%;display:block">
               <div aria-hidden="true" style="position:absolute;top:3.5%;left:12px;display:flex;flex-direction:column;align-items:flex-start;gap:0;color:var(--pf-pb-ink);pointer-events:none;transform:rotate(-2deg)">
-                <span style="font-family:'Caveat',cursive;font-weight:600;font-size:clamp(18px,4.4vw,22px);line-height:1;white-space:nowrap;padding-left:40px">Drag to change background</span>
+                <span style="font-family:'Caveat',cursive;font-weight:600;font-size:clamp(18px,4.4vw,22px);line-height:1;white-space:nowrap;padding-left:40px">Drag to meet my other self</span>
                 <svg viewBox="0 0 40 46" style="width:34px;height:auto;overflow:visible;transform:scaleX(-1)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4 C 22 8, 30 20, 28 42"></path><path d="M28 42 L 22.6 35.2"></path><path d="M28 42 L 33.2 34.6"></path></svg>
               </div>
+              <img data-pb-layer="1" src="assets/images/about-illustrated.jpg" alt="" width="880" height="1100" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;clip-path:{{ pbClip1 }};-webkit-clip-path:{{ pbClip1 }}">
               <span ref="{{ pbLineRef }}" aria-hidden="true" style="position:absolute;top:0;bottom:0;left:0;width:3px;background:var(--pf-pb-chip);box-shadow:0 0 0 1px rgba(17,17,17,.08);pointer-events:none;transform:translateX(-1.5px);will-change:transform"></span>
-              <div ref="{{ pbTrackRef }}" role="slider" tabindex="0" aria-orientation="horizontal" aria-label="Profile background" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ pbIndex }}" aria-valuetext="{{ pbLabel }}" aria-disabled="{{ pbSingle }}" onPointerDown="{{ pbDown }}" onPointerMove="{{ pbMove }}" onPointerUp="{{ pbUp }}" onPointerCancel="{{ pbUp }}" onKeyDown="{{ pbKey }}" style="position:absolute;left:0;top:0;bottom:0;width:44px;display:flex;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;border-radius:2px;transform:translateX(0px);will-change:transform" style-focus="outline:2px solid var(--pf-focus);outline-offset:2px">
+              <div ref="{{ pbTrackRef }}" role="slider" tabindex="0" aria-orientation="horizontal" aria-label="Reveal the illustrated portrait" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ pbIndex }}" aria-valuetext="{{ pbLabel }}" aria-disabled="{{ pbSingle }}" onPointerDown="{{ pbDown }}" onPointerMove="{{ pbMove }}" onPointerUp="{{ pbUp }}" onPointerCancel="{{ pbUp }}" onKeyDown="{{ pbKey }}" style="position:absolute;left:0;top:0;bottom:0;width:44px;display:flex;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;border-radius:2px;transform:translateX(0px);will-change:transform" style-focus="outline:2px solid var(--pf-focus);outline-offset:2px">
                 <span ref="{{ pbHandleRef }}" aria-hidden="true" style="position:absolute;top:21%;left:6px;width:32px;height:44px;border-radius:2px;background:var(--pf-pb-chip);color:var(--pf-pb-ink);box-shadow:0 4px 12px -4px rgba(17,17,17,.3);display:flex;align-items:center;justify-content:center;transition:transform 300ms cubic-bezier(.22,1,.36,1),background-color 160ms" style-hover="background:var(--pf-card)">
                   <svg viewBox="0 0 20 12" width="17" height="10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 2.5 L3 6 L6.5 9.5"></path><path d="M13.5 2.5 L17 6 L13.5 9.5"></path></svg>
                 </span>
@@ -920,20 +918,9 @@ class Component extends DCLogic {
   // pull and springs back, and the slider reports aria-disabled.
   // Cursor emojis: AI_EMOJI are the per-row cursors (cursor.js) for the four skill rows; elsewhere the cursor is a pixel arrow.
   static AI_EMOJI = ['🔍', '🌻', '✨', '🪄'];
-  static PB = [{ id: 'primary-50', label: 'Soft pink' }, { id: 'emoji', label: 'Emoji pattern', pattern: true }];
-  // Emoji pattern: a staggered 5×7 grid with fixed (seeded) jitter in position, size and tilt, cycling 🌸 + the AI
-  // card emojis. Generated once; percentages, so it scales with the frame without layout shift.
-  pbPattern() {
-    if (this._pbPat) return this._pbPat;
-    const set = ['🌸'].concat(this.constructor.AI_EMOJI), out = [];
-    let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-    for (let row = 0; row < 7; row++) for (let col = 0; col < 5; col++) {
-      const x = 10 + col * 20 + (row % 2 ? 10 : 0) + (rnd() - 0.5) * 7, y = 6 + row * 14.5 + (rnd() - 0.5) * 5;
-      if (x > 104) continue;
-      out.push({ x: x.toFixed(1), y: y.toFixed(1), s: Math.round(15 + rnd() * 9), r: Math.round((rnd() - 0.5) * 28), ch: set[(row * 2 + col) % set.length] });
-    }
-    return (this._pbPat = out);
-  }
+  // PB[0] is the photo on soft pink; PB[1] is the illustrated portrait (about-illustrated.jpg, pre-aligned to the photo so the
+  // eyes, mouth, collar and strap meet at the boundary while dragging).
+  static PB = [{ id: 'primary-50', label: 'Photo' }, { id: 'illustrated', label: 'Illustrated version' }];
   // Interaction: the vertical track (line + handle) slides horizontally over the right part of the portrait.
   // Home = its resting spot at the right edge; dragging left moves it up to PB_RANGE of the frame width.
   // That range is split into PB.length evenly spaced stops; crossing the midpoint between stops switches the
@@ -1000,6 +987,7 @@ class Component extends DCLogic {
     if (e.type === 'pointercancel') { this.pbApply(d.from, true); return; }
     // A tap without a drag sweeps to the opposite edge; a drag keeps wherever it was released.
     if (!d.moved) this.pbApply(this.pbP < 0.5 ? 1 : 0, true);
+    else if (this.pbP > 0.9 || this.pbP < 0.1) this.pbApply(Math.round(this.pbP), true); // let go near an edge: finish the reveal
     this.pbCommit();
   };
   pbKey = (e) => {
@@ -1267,7 +1255,9 @@ class Component extends DCLogic {
         React.createElement('img', { src: window.pfAsset ? window.pfAsset(p.src) : p.src, alt: dup ? '' : (p.alt || p.caption), loading: 'lazy', draggable: false, style: { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block', filter: 'contrast(.9) brightness(1.1) saturate(.9)' } }),
         React.createElement('span', { 'aria-hidden': 'true', style: { position: 'absolute', inset: 0, background: '#4A1A33', opacity: 0.45, mixBlendMode: 'lighten', pointerEvents: 'none' } }),
         React.createElement('span', { 'aria-hidden': 'true', style: { position: 'absolute', inset: 0, background: 'linear-gradient(180deg,rgba(255,214,226,.6),rgba(255,226,200,.45))', mixBlendMode: 'soft-light', pointerEvents: 'none' } })) : null });
-    return list.map((p, i) => one(p, i, false)).concat(list.map((p, i) => one(p, i, true)));
+    // The strip scrolls only when one full set is wider than the screen, so a short list repeats on wide screens.
+    const more = list.length < 8 && this.state.w > 1500 ? list.map((p, i) => one(p, i + list.length, true)) : [];
+    return list.map((p, i) => one(p, i, false)).concat(more, list.map((p, i) => one(p, i, true)), more);
   }
   // Equalizer inside the hero name: columns of small pink squares bounce like a music meter. The canvas covers the whole
   // heading and blends with it: "lighten" shows pink only on the black letters (white stays white); in dark mode the
@@ -2021,7 +2011,7 @@ void main(){
       labPad: small ? '0' : 'clamp(12px,3vh,40px) clamp(12px,3vw,40px)', labW: small ? '100vw' : 'min(94vw,1440px)', labH: small ? '100dvh' : 'min(90vh,980px)', labRadius: small ? '0' : '28px',
       instaxRef: this.instaxRef, instaxDown: (e) => this.instaxDown(e), instaxClick: (e) => { if (this._ix && this._ix.dragged) { e.preventDefault(); e.stopPropagation(); this._ix.dragged = false; } }, instaxNoDrag: (e) => e.preventDefault(),
       instaxTouch: () => { if (this._ix) this._ix.until = Infinity; }, instaxTouchEnd: () => { if (this._ix) this._ix.until = performance.now() + 2500; },
-      showSplinePreview: SHOW_SPLINE_PREVIEW, showColorLab: SHOW_COLOR_LAB, splineRef: this.splineRef, tinyRef: this.tinyRef, pbTrackRef: this.pbTrackRef, pbHandleRef: this.pbHandleRef, pbDown: this.pbDown, pbMove: this.pbMove, pbUp: this.pbUp, pbKey: this.pbKey, pbIndex: Math.round(this.pbP * 100), pbCount: this.pbN(), pbSingle: this.pbN() < 2 ? 'true' : 'false', pbLabel: this.pbText(this.pbP), pbLineRef: this.pbLineRef, pbLayers: this.constructor.PB.map((b, i) => ({ i, id: b.id, clip: this.pbClip(i, this.pbP), items: b.pattern ? this.pbPattern() : [] })), caseTitleRef: this.caseTitleRef, heroHlRef: this.heroHlRef, aiEdgeRef: this.aiEdgeRef, heroEqRef: this.heroEqRef, heroGradient: null /* plain white hero; this.heroGradientEl() brings the gradient back */, heroFieldRef: this.heroFieldRef, compact, resumeUrl, resumeFileName, pdfRef: this.pdfRef, pdfLoading: this.state.pdfStatus === 'loading', pdfError: this.state.pdfStatus === 'error', pdfPad: compact ? '12px' : '24px', resumeOpen: this.state.resumeOpen, openResume: this.openResume, closeResume: this.closeResume, backdropClick: (e) => { if (e.target === e.currentTarget) this.closeResume(); }, dialogRef: this.dialogRef, closeRef: this.closeRef, showOpenTab: !compact, modalPad: compact ? '0' : 'clamp(16px,4vh,40px) 24px', modalRadius: compact ? '0' : '2px', navRoute: this.state.navRoute, contactN: '05' };
+      showSplinePreview: SHOW_SPLINE_PREVIEW, showColorLab: SHOW_COLOR_LAB, splineRef: this.splineRef, tinyRef: this.tinyRef, pbTrackRef: this.pbTrackRef, pbHandleRef: this.pbHandleRef, pbDown: this.pbDown, pbMove: this.pbMove, pbUp: this.pbUp, pbKey: this.pbKey, pbIndex: Math.round(this.pbP * 100), pbCount: this.pbN(), pbSingle: this.pbN() < 2 ? 'true' : 'false', pbLabel: this.pbText(this.pbP), pbLineRef: this.pbLineRef, pbClip1: this.pbClip(1, this.pbP), caseTitleRef: this.caseTitleRef, heroHlRef: this.heroHlRef, aiEdgeRef: this.aiEdgeRef, heroEqRef: this.heroEqRef, heroGradient: null /* plain white hero; this.heroGradientEl() brings the gradient back */, heroFieldRef: this.heroFieldRef, compact, resumeUrl, resumeFileName, pdfRef: this.pdfRef, pdfLoading: this.state.pdfStatus === 'loading', pdfError: this.state.pdfStatus === 'error', pdfPad: compact ? '12px' : '24px', resumeOpen: this.state.resumeOpen, openResume: this.openResume, closeResume: this.closeResume, backdropClick: (e) => { if (e.target === e.currentTarget) this.closeResume(); }, dialogRef: this.dialogRef, closeRef: this.closeRef, showOpenTab: !compact, modalPad: compact ? '0' : 'clamp(16px,4vh,40px) 24px', modalRadius: compact ? '0' : '2px', navRoute: this.state.navRoute, contactN: '05' };
     // The cursor's petal trail runs on the homepage only; cursor.js reads this attribute via closest().
     if (typeof document !== 'undefined') document.documentElement.toggleAttribute('data-cursor-trail', !!d && this.state.page === 'home');
     if (!d) return { ...base, loading: true, ready: false, isHome: false, isAbout: false, isCase: false, isPlay: false };
@@ -2045,6 +2035,7 @@ void main(){
       ...(page === 'home' ? (([a, b]) => ({ heroWord0: a, heroWord1: b }))(this.heroWords()) : {}),
       person: d.person,
       instaxLoop: this.instaxItems(d),
+      introCols: this.state.w >= 860 ? '360px minmax(0,1fr)' : 'minmax(0,1fr)', introPic: this.state.w >= 860 ? '360px' : '280px',
       xpCols: this.state.w >= 1000 ? '170px minmax(0,4fr) minmax(0,6fr) 170px' : 'minmax(0,1fr)', xpLinkDir: this.state.w >= 1000 ? 'column' : 'row', xpLinkAlign: this.state.w >= 1000 ? 'flex-end' : 'baseline',
       ai: d.person.aiWorkflow,
       aiCards: (d.person.aiWorkflow.cards || []).slice(0, 4).map((c, i) => ({ ...c, shine: this.shineEl(i), cursorEmoji: this.constructor.AI_EMOJI[i] })),

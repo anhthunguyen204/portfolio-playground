@@ -75,13 +75,11 @@ window.PF_CONTENT = {
     // asset list at the top of Portfolio.dc.html so the Vercel export packs it. src: null shows a placeholder.
     instax: [
       { src: "assets/images/instax/01-station.jpg", alt: "Illustrated portrait of Thư making a peace sign on a train platform", caption: "Little moments" },
-      { src: "assets/images/instax/02-stone-wall.jpg", alt: "Illustrated portrait of Thư smiling in front of a stone wall with ivy", caption: "Somewhere in the city" },
       { src: "assets/images/instax/03-desk.jpg", alt: "Thư's desk at night: open book, laptop, headphones, a stack of books, a Monstera and a “stay golden” neon sign", caption: "Creative process" },
       { src: "assets/images/instax/04-cat-piano.jpg", alt: "Thư’s tabby cat lying on top of a digital piano next to handwritten notes on a sheet of music", caption: "My practice partner" },
-      { src: null, alt: "", caption: "A little inspiration" },
-      { src: null, alt: "", caption: "Life outside the screen" },
-      { src: null, alt: "", caption: "On repeat" },
-      { src: null, alt: "", caption: "Collecting moments" }
+      { src: "assets/images/instax/05-coffee.jpg", alt: "Iced coffee and an earphone case next to a laptop while working remotely from a café", caption: "WFH, but at a café" },
+      { src: "assets/images/instax/06-iguana.jpg", alt: "Thư in a cream cap leaning in to look at an iguana behind glass", caption: "He blinked first" },
+      { src: "assets/images/instax/07-uxvn-fest.jpg", alt: "Thư smiling and holding a UXVN Fest 24 sign in front of the event backdrop", caption: "UXVN Fest 24" }
     ],
     // Work history on the About page, taken from the résumé PDF (newest first). links → case studies on this site.
     experience: [
