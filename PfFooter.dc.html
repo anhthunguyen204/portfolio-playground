@@ -7,48 +7,39 @@
 </head>
 <body>
 <x-dc>
-<helmet><script src="./theme.js"></script><link rel="stylesheet" href="assets/fonts/fonts.css"></helmet>
-<footer ref="{{ footRef }}" style="background:var(--pf-bg);padding:0 clamp(12px,2.4vw,24px) clamp(12px,2.4vw,24px)">
-  <div id="contact" aria-labelledby="contact-title" style="position:relative;background:var(--pf-footer-card);color:var(--pf-fg);font-family:var(--pf-sans);border-radius:clamp(18px,2.4vw,28px);padding:clamp(36px,6vw,80px) clamp(20px,4vw,48px) clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:clamp(40px,6vw,72px);scroll-margin-top:84px">
-    <div aria-hidden="true" style="position:absolute;inset:0;z-index:0;border-radius:inherit;overflow:hidden;pointer-events:none">
-      <img src="{{ meadowSrc }}" alt="" decoding="async" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 82%;opacity:var(--pf-footer-art-opacity);mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 45%);mask-image:linear-gradient(to bottom,transparent 0%,#000 45%)">
-    </div>
-    <div aria-hidden="false" style="position:absolute;top:0;right:clamp(28px,9vw,140px);width:clamp(100px,13vw,168px);aspect-ratio:520/342;transform:translateY(-86.3%);z-index:2;pointer-events:none">
-      <img ref="{{ catRef }}" src="{{ catSrc }}" alt="Cute cartoon cat holding onto the footer" width="520" height="342" decoding="async" style="display:block;width:100%;height:auto;will-change:transform">
-    </div>
-    <div style="position:relative;z-index:1;max-width:1200px;width:100%;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:40px 64px;align-items:end">
-      <div style="display:flex;flex-direction:column;gap:24px;min-width:0">
-        <div style="display:flex;align-items:center;gap:10px;font-family:var(--pf-mono);font-size:12px;font-weight:400;letter-spacing:0.02em;text-transform:uppercase;color:var(--pf-muted)"><span style="width:8px;height:8px;border-radius:50%;background:var(--pf-accent)"></span><span>Contact</span></div>
-        <h2 id="contact-title" style="margin:0;font-weight:700;font-size:clamp(32px,4.6vw,60px);line-height:1.04;letter-spacing:-0.04em;max-width:14ch;text-wrap:balance">Would love to connect with you!</h2>
-        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px">
-          <a href="mailto:{{ person.email }}" style="display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border-radius:14px;background:var(--pf-fg);color:var(--pf-bg);font-size:15px;font-weight:500;text-decoration:none;max-width:100%;overflow-wrap:anywhere;transition:background-color 160ms,transform 140ms" style-hover="background:var(--pf-fg-hover);color:var(--pf-bg)" style-active="transform:scale(0.98)" style-focus="outline:2px solid var(--pf-focus);outline-offset:3px">{{ person.email }}</a>
+<helmet><script src="./theme.js?v=20261224"></script><link rel="stylesheet" href="assets/fonts/fonts.css"></helmet>
+<div ref="{{ lineCatRef }}" aria-hidden="true" style="position:relative;height:0;z-index:2;pointer-events:none"><span style="position:absolute;left:0;right:0;top:-3px;height:0"><span class="pf-mark pf-mark-l" aria-hidden="true"></span><span class="pf-mark pf-mark-r" aria-hidden="true"></span></span></div>
+<footer id="contact" aria-labelledby="contact-title" style="border-top:1px solid var(--pf-line);background:var(--pf-bg);color:var(--pf-fg);font-family:var(--pf-sans);overflow:hidden;scroll-margin-top:84px">
+  <div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,48px)">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:48px 64px;padding-top:clamp(48px,6vw,80px)">
+      <div style="flex:1 1 320px;display:flex;flex-direction:column;align-items:flex-start;gap:24px;min-width:0">
+        <h2 id="contact-title" style="margin:0;font-weight:700;font-size:clamp(28px,3vw,40px);line-height:1.12;letter-spacing:-0.03em;max-width:14ch;text-wrap:balance">Would love to connect with you!</h2>
+        <a href="mailto:{{ person.email }}" style="display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:2px;background:var(--pf-fg);color:var(--pf-bg);font-size:15px;font-weight:500;text-decoration:none;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere;transition:background-color 160ms,transform 140ms" style-hover="background:var(--pf-fg-hover);color:var(--pf-bg)" style-active="transform:scale(0.98)" style-focus="outline:2px solid var(--pf-focus);outline-offset:3px">{{ person.email }}</a>
+      </div>
+      <div style="flex:1 1 420px;max-width:600px;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:32px 24px;min-width:0">
+        <nav aria-label="Footer" style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;font-size:15px;line-height:1.5">
+          <h3 style="margin:0 0 6px;font-size:15px;font-weight:600;line-height:1.5;color:var(--pf-fg)">Explore</h3>
+          <a href="#/work" style="color:var(--pf-body);text-decoration:none;padding:4px 0" style-hover="color:var(--pf-accent)" style-focus="outline:2px solid var(--pf-focus);outline-offset:4px">Work</a>
+          <a href="#/about" style="color:var(--pf-body);text-decoration:none;padding:4px 0" style-hover="color:var(--pf-accent)" style-focus="outline:2px solid var(--pf-focus);outline-offset:4px">About</a>
+          <a href="#/playground" style="color:var(--pf-body);text-decoration:none;padding:4px 0" style-hover="color:var(--pf-accent)" style-focus="outline:2px solid var(--pf-focus);outline-offset:4px">Playground</a>
+        </nav>
+        <div style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;font-size:15px;line-height:1.5;color:var(--pf-body)">
+          <h3 style="margin:0 0 6px;font-size:15px;font-weight:600;line-height:1.5;color:var(--pf-fg)">Follow</h3>
+          <a href="{{ person.linkedin }}" target="_blank" rel="noopener" style="color:var(--pf-body);text-decoration:none;padding:4px 0" style-hover="color:var(--pf-accent)" style-focus="outline:2px solid var(--pf-focus);outline-offset:4px">LinkedIn ↗</a>
+          <a href="https://substack.com/@ngnanhthu204" target="_blank" rel="noopener" style="color:var(--pf-body);text-decoration:none;padding:4px 0" style-hover="color:var(--pf-accent)" style-focus="outline:2px solid var(--pf-focus);outline-offset:4px">Substack ↗</a>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;font-size:15px;line-height:1.5;color:var(--pf-body)">
+          <h3 style="margin:0 0 6px;font-size:15px;font-weight:600;line-height:1.5;color:var(--pf-fg)">Contact</h3>
+          <a href="tel:{{ phoneHref }}" style="color:var(--pf-body);text-decoration:none;padding:4px 0" style-hover="color:var(--pf-accent)" style-focus="outline:2px solid var(--pf-focus);outline-offset:4px">{{ person.phone }}</a>
+          <span style="padding:4px 0">{{ person.location }}</span>
         </div>
       </div>
-      <dl style="margin:0;display:flex;flex-direction:column;gap:18px;min-width:0">
-        <div style="display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;font-size:15px;align-items:baseline">
-          <dt style="font-family:var(--pf-mono);font-size:12px;letter-spacing:0.02em;text-transform:uppercase;color:var(--pf-subtle)">LinkedIn</dt>
-          <dd style="margin:0;overflow-wrap:anywhere"><a href="{{ person.linkedin }}" target="_blank" rel="noopener" style="color:var(--pf-fg);text-decoration:none" style-hover="color:var(--pf-accent)" style-focus="outline:2px solid var(--pf-focus);outline-offset:4px">{{ person.linkedinLabel }} ↗</a></dd>
-        </div>
-        <div style="display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;font-size:15px;align-items:baseline">
-          <dt style="font-family:var(--pf-mono);font-size:12px;letter-spacing:0.02em;text-transform:uppercase;color:var(--pf-subtle)">Phone</dt>
-          <dd style="margin:0"><a href="tel:{{ phoneHref }}" style="color:var(--pf-fg);text-decoration:none" style-hover="color:var(--pf-accent)" style-focus="outline:2px solid var(--pf-focus);outline-offset:4px">{{ person.phone }}</a></dd>
-        </div>
-        <div style="display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;font-size:15px;align-items:baseline">
-          <dt style="font-family:var(--pf-mono);font-size:12px;letter-spacing:0.02em;text-transform:uppercase;color:var(--pf-subtle)">Based in</dt>
-          <dd style="margin:0">{{ person.location }}</dd>
-        </div>
-      </dl>
     </div>
-    <div style="position:relative;z-index:1;max-width:1200px;width:100%;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 32px;font-family:var(--pf-sans);font-size:13px;color:var(--pf-muted)">
-      <span style="text-wrap:pretty">© {{ year }} Thư Nguyễn · Product Designer (UX/UI)</span>
-      <div style="display:flex;flex-wrap:wrap;gap:24px">
-        <a href="https://www.linkedin.com/in/ngnanhthu204/" target="_blank" rel="noopener" style="color:var(--pf-fg);text-decoration:none" style-hover="color:var(--pf-accent)" style-focus="outline:2px solid var(--pf-focus);outline-offset:4px">LinkedIn ↗</a>
-        <a href="https://substack.com/@ngnanhthu204" target="_blank" rel="noopener" style="color:var(--pf-fg);text-decoration:none" style-hover="color:var(--pf-accent)" style-focus="outline:2px solid var(--pf-focus);outline-offset:4px">Substack ↗</a>
-      </div>
-    </div>
+    <p style="margin:0;padding-top:clamp(48px,6vw,80px);font-size:13px;line-height:1.5;color:var(--pf-muted)">© {{ year }} Thư Nguyễn · Product Designer (UX/UI)</p>
+    {{ wordmark }}
   </div>
 </footer>
-<button type="button" ref="{{ topRef }}" onClick="{{ toTop }}" aria-label="Back to top" title="Back to top" tabindex="-1" style="position:fixed;right:clamp(16px,2.4vw,24px);bottom:clamp(16px,2.4vw,24px);z-index:40;width:48px;height:48px;border-radius:999px;border:none;padding:0;display:flex;align-items:center;justify-content:center;background:var(--pf-accent);color:var(--pf-on-accent);font-family:var(--pf-sans);font-size:20px;font-weight:600;line-height:1;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity 220ms ease,transform 220ms cubic-bezier(.22,1,.36,1),visibility 0s linear 220ms,background-color 160ms ease" style-hover="background:var(--pf-accent-hover)" style-active="transform:scale(0.94);background:var(--pf-accent-active)" style-focus="outline:2px solid var(--pf-focus);outline-offset:3px">↑</button>
+<button type="button" ref="{{ topRef }}" onClick="{{ toTop }}" aria-label="Back to top" title="Back to top" tabindex="-1" style="position:fixed;right:clamp(16px,2.4vw,24px);bottom:clamp(16px,2.4vw,24px);z-index:40;width:48px;height:48px;border-radius:2px;border:none;padding:0;display:flex;align-items:center;justify-content:center;background:var(--pf-accent);color:var(--pf-on-accent);font-family:var(--pf-sans);font-size:20px;font-weight:600;line-height:1;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity 220ms ease,transform 220ms cubic-bezier(.22,1,.36,1),visibility 0s linear 220ms,background-color 160ms ease" style-hover="background:var(--pf-accent-hover)" style-active="transform:scale(0.94);background:var(--pf-accent-active)" style-focus="outline:2px solid var(--pf-focus);outline-offset:3px">↑</button>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1100,&quot;height&quot;:460},&quot;person&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;object&quot;}}">
 class Component extends DCLogic {
@@ -58,12 +49,11 @@ class Component extends DCLogic {
   shown = false;
   topRef = (el) => { this.topEl = el; if (el) this.sync(); };
   footEl = null;
-  footRef = (el) => { this.footEl = el; };
   sync = () => {
     this._raf = 0;
     const el = this.topEl;
     if (!el) return;
-    // Once the footer card scrolls into view, lift the button so it sits 12px above the card instead of over its links.
+    // Once the wordmark scrolls into view, lift the button so it sits 12px above it instead of over the last letter.
     const base = Math.min(24, Math.max(16, window.innerWidth * 0.024));
     const fTop = this.footEl ? this.footEl.getBoundingClientRect().top : Infinity;
     const lift = Math.max(0, (window.innerHeight - base) - (fTop - 12));
@@ -80,22 +70,135 @@ class Component extends DCLogic {
     el.tabIndex = show ? 0 : -1;
   };
   onScroll = () => { if (!this._raf) this._raf = requestAnimationFrame(this.sync); };
-  // Peeking cat: a slow 3px bob, skipped under reduced motion.
-  catRef = (el) => {
-    if (this._catAnim) { this._catAnim.cancel(); this._catAnim = null; }
-    if (!el || !el.animate) return;
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    this._catAnim = el.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-3px)' }, { transform: 'translateY(0)' }], { duration: 4200, iterations: Infinity, easing: 'ease-in-out' });
+  // Giant wordmark: gray letters fitted to the page's content width, cropped by the bottom of the page. Pointing at them
+  // raises equalizer columns of pink squares inside the letters (same idea as the hero name): tallest under the pointer,
+  // lower further away, falling back down when it leaves. The squares are two paths clipped to the text. The cat holds on
+  // to the flat top of the last E; its place is measured from the real glyph once fonts are ready.
+  wmRef = (svg) => { this.footEl = svg; this.wm = svg; if (svg) { this.fit(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => this.fit()); } };
+  fit() {
+    const svg = this.wm; if (!svg || !svg.isConnected) return;
+    const [b, a] = svg.querySelectorAll('text'), cat = svg.querySelector('image');
+    const W = 1200, n = a.textContent.length;
+    try {
+      a.setAttribute('font-size', 200);
+      const len = a.getComputedTextLength(); if (!len) return;
+      const fs = 200 * W / len, cap = fs * 0.686;
+      [a, b].forEach(t => { t.setAttribute('font-size', fs); });
+      const e = a.getExtentOfChar(n - 2), cw = e.width * 1.06, ch = cw * 342 / 520, top = ch * 0.86;
+      const base = top + cap;
+      [a, b].forEach(t => t.setAttribute('y', base));
+      cat.setAttribute('x', e.x + e.width / 2 - cw / 2); cat.setAttribute('y', 0); cat.setAttribute('width', cw); cat.setAttribute('height', ch); cat.style.opacity = 1;
+      this.wmBox = { top, h: top + cap * 0.88 };
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + this.wmBox.h);
+      this.sync();
+    } catch (err) {}
+  }
+  wmMove = (e) => {
+    const svg = this.wm, r = svg.getBoundingClientRect(), k = 1200 / r.width, B = this.wmBox; if (!B) return;
+    const step = Math.max(14, Math.round(6 * k)); // about 14px squares on desktop, never under 6px on phones
+    if (!this.eq || this.eq.step !== step) this.eq = { step, cols: Array.from({ length: Math.ceil(1200 / step) }, () => ({ v: 0, to: 0, at: 0 })) };
+    const y = (e.clientY - r.top) * k;
+    this.eq.x = (e.clientX - r.left) * k; this.eq.on = true;
+    this.eq.peak = Math.min(0.95, Math.max(0.5, (B.h - y) / (B.h - B.top) + 0.15)); // columns reach up to about where you point
+    this.eqWake();
   };
+  wmLeave = () => { if (this.eq) { this.eq.on = false; this.eqWake(); } };
+  eqWake() { if (!this._eqRaf) this._eqRaf = requestAnimationFrame(this.eqTick); }
+  eqTick = (now) => {
+    this._eqRaf = 0;
+    const q = this.eq, B = this.wmBox, svg = this.wm; if (!q || !B || !svg) return;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches, H = B.h - B.top, s = q.step, c = s - (s > 16 ? 3 : 2);
+    let body = '', caps = '', live = false;
+    q.cols.forEach((o, i) => {
+      const d = Math.abs((i + 0.5) * s - q.x) / 250, near = q.on && d < 1 ? 0.5 + 0.5 * Math.cos(Math.PI * d) : 0;
+      if (still) o.v = near * q.peak;
+      else {
+        if (!near) o.to = 0; else if (now > o.at) { o.to = near * q.peak * (0.45 + Math.random() * 0.55); o.at = now + 100 + Math.random() * 200; }
+        o.v += (o.to - o.v) * (o.to > o.v ? 0.3 : 0.12); if (o.v < 0.004) o.v = 0;
+      }
+      if (o.v) live = true;
+      const n = Math.round(o.v * H / s);
+      for (let k = 0; k < n; k++) { const m = 'M' + i * s + ' ' + (B.h - (k + 1) * s) + 'h' + c + 'v' + c + 'h-' + c + 'z'; if (k === n - 1) caps += m; else body += m; }
+    });
+    const [p1, p2] = svg.querySelectorAll('[data-wm-eq]'); p1.setAttribute('d', body); p2.setAttribute('d', caps);
+    if (live && !still) this.eqWake();
+  };
+  // A small pixel cat strolling along a divider line: walks, stops to sit and blink, turns round near the edges. When the mouse
+  // comes close it sits down and looks at it. Pure decoration (no pointer events). Moves one bitmap square per tick, and the
+  // timer only runs while the line is on screen; with reduced motion it just sits.
+  lineCatRef = (el) => {
+    if (this._cat) { this._cat(); this._cat = null; }
+    if (el) this._cat = this.createLineCat(el);
+  };
+  createLineCat(host) {
+    const cv = document.createElement('canvas'), ctx = cv.getContext && cv.getContext('2d'); if (!ctx) return null;
+    // k = outline and eyes, o = coat, p = nose. Walking frames face right; the canvas is flipped for left.
+    const side = ['..............k...k.', '.kk..........kokkkok', 'kok..........koooook', 'kok..........kokokok', 'kook.........koopook', '.kookkkkkkkkkoooook.', '..kooooooooooooookk.', '..kooooooooooooook..', '..kooooooooooooook..'];
+    const WALK = [
+      [...side, '..kookkookkkookook..', '..kok.kok..kok.kok..', '..kkk.kkk..kkk.kkk..'],
+      [...side, '..kkoookkkkkkoookk..', '...koook....koook...', '...kkkkk....kkkkk...']
+    ];
+    const sit = (eyes) => ['.....k.......k......', '....kok.....kok.....', '....kookkkkkook.....', '....koooooooook.....', '....' + eyes + '.....', '....koooopooook.....', '.....kkoooookk......', '....koooooooook.....', '....koooooooook..kk.', '....koooooooook.kok.', '....kookoookookkook.', '....kkkkkkkkkkkkkk..'];
+    const SIT = { mid: sit('kookoookook'), left: sit('kokoookoook'), right: sit('koookoookok'), shut: sit('koooooooook') };
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let c = 3, W = 0, x = 0, dir = 1, step = 0, mode = 'walk', until = 0, blink = 0, seen = false, timer = 0, calm = 0, shown = null;
+    const mouse = { x: -9999, y: -9999 };
+    cv.width = 20; cv.height = 12; cv.style.cssText = 'position:absolute;left:0;bottom:0;display:block;image-rendering:pixelated'; host.appendChild(cv);
+    const draw = (rows, flip) => {
+      if (shown !== rows) {
+        shown = rows; const cs = getComputedStyle(document.documentElement), col = { k: cs.getPropertyValue('--pf-fg').trim() || '#111', o: cs.getPropertyValue('--pf-primary-500').trim() || '#DE3E76', p: cs.getPropertyValue('--pf-primary-100').trim() || '#FBD9E5' };
+        ctx.clearRect(0, 0, 20, 12); rows.forEach((r, j) => { for (let i = 0; i < 20; i++) if (col[r[i]]) { ctx.fillStyle = col[r[i]]; ctx.fillRect(i, j, 1, 1); } });
+      }
+      cv.style.transform = 'translate3d(' + Math.round(x) + 'px,0,0)' + (flip ? ' scaleX(-1)' : '');
+    };
+    const size = () => {
+      const w = host.clientWidth; if (!w) return;
+      c = w < 640 ? 2 : 3; cv.style.width = 20 * c + 'px'; cv.style.height = 12 * c + 'px';
+      x = W ? Math.min(x * w / W, w - 24 * c) : w * 0.6; W = w; render(performance.now());
+    };
+    const render = (now) => {
+      if (mode === 'walk' && !reduce.matches) return draw(WALK[(step >> 1) % 2], dir < 0);
+      const r = host.getBoundingClientRect(), dx = mouse.x - (r.left + x + 10 * c), near = now < calm;
+      draw(!near && now < blink ? SIT.shut : near && dx < -26 ? SIT.left : near && dx > 26 ? SIT.right : SIT.mid, false);
+    };
+    const tick = () => {
+      const now = performance.now(), r = host.getBoundingClientRect();
+      if (Math.abs(mouse.x - (r.left + x + 10 * c)) < 130 && Math.abs(mouse.y - (r.top - 6 * c)) < 90) { calm = now + 900; mode = 'sit'; until = calm; }
+      if (now > until) { mode = mode === 'walk' ? 'sit' : 'walk'; until = now + (mode === 'walk' ? 7000 + Math.random() * 6000 : 3500 + Math.random() * 4000); if (mode === 'walk' && Math.random() < 0.35) dir = -dir; }
+      if (mode === 'walk') { x += dir * c; step++; const pad = 4 * c; if (x > W - 20 * c - pad) { x = W - 20 * c - pad; dir = -1; } if (x < pad) { x = pad; dir = 1; } }
+      else if (now > blink + 2600 + Math.random() * 2400) blink = now + 170;
+      render(now);
+    };
+    const wake = () => { const run = seen && !document.hidden && !reduce.matches; if (run && !timer) { if (!until) until = performance.now() + 6000; timer = setInterval(tick, 110); } else if (!run && timer) { clearInterval(timer); timer = 0; } };
+    const move = (e) => { if (e.pointerType !== 'touch') { mouse.x = e.clientX; mouse.y = e.clientY; } };
+    const recolor = () => { shown = null; render(performance.now()); };
+    const away = () => { mouse.x = mouse.y = -9999; };
+    const io = new IntersectionObserver((e) => { seen = e[e.length - 1].isIntersecting; wake(); }); io.observe(cv);
+    const ro = new ResizeObserver(size); ro.observe(host);
+    window.addEventListener('pointermove', move, { passive: true }); document.documentElement.addEventListener('pointerleave', away); window.addEventListener('pf-theme', recolor); document.addEventListener('visibilitychange', wake); reduce.addEventListener('change', wake);
+    size();
+    return () => { clearInterval(timer); io.disconnect(); ro.disconnect(); window.removeEventListener('pointermove', move); document.documentElement.removeEventListener('pointerleave', away); window.removeEventListener('pf-theme', recolor); document.removeEventListener('visibilitychange', wake); reduce.removeEventListener('change', wake); cv.remove(); };
+  }
+  wordmark() {
+    if (this._wm) return this._wm;
+    const h = React.createElement, id = 'pf-wm-clip';
+    const type = { x: 0, y: 200, fontSize: 200, style: { fontFamily: 'var(--pf-sans)', fontWeight: 800, fontStretch: '62%', letterSpacing: '-0.01em', wordSpacing: '0.08em' } };
+    const src = window.pfAsset ? window.pfAsset('assets/images/site/footer-cat.png') : 'assets/images/site/footer-cat.png';
+    this._wm = h('svg', { ref: this.wmRef, viewBox: '0 0 1200 260', 'aria-hidden': 'true', onPointerMove: this.wmMove, onPointerDown: this.wmMove, onPointerLeave: this.wmLeave, style: { display: 'block', width: '100%', height: 'auto', marginTop: 8, userSelect: 'none', WebkitUserSelect: 'none' } },
+      h('defs', null, h('clipPath', { id }, h('text', type, 'THU NGUYEN'))),
+      h('rect', { width: 1200, height: 800, fill: 'transparent' }),
+      h('text', { ...type, fill: 'var(--pf-line)' }, 'THU NGUYEN'),
+      h('g', { clipPath: 'url(#' + id + ')' }, h('path', { 'data-wm-eq': '', fill: 'var(--pf-primary-600)' }), h('path', { 'data-wm-eq': '', fill: 'var(--pf-primary-500)' })),
+      h('image', { href: src, style: { opacity: 0, pointerEvents: 'none' } }));
+    return this._wm;
+  }
   componentDidMount() { window.addEventListener('scroll', this.onScroll, { passive: true }); window.addEventListener('resize', this.onScroll); this.sync(); }
-  componentWillUnmount() { window.removeEventListener('scroll', this.onScroll); window.removeEventListener('resize', this.onScroll); if (this._raf) cancelAnimationFrame(this._raf); if (this._catAnim) this._catAnim.cancel(); }
+  componentWillUnmount() { window.removeEventListener('scroll', this.onScroll); window.removeEventListener('resize', this.onScroll); if (this._raf) cancelAnimationFrame(this._raf); if (this._eqRaf) cancelAnimationFrame(this._eqRaf); }
   renderVals() {
-    const person = this.props.person || { email: 'ngnanhthu@gmail.com', linkedin: 'https://www.linkedin.com/in/ngnanhthu204/', linkedinLabel: 'linkedin.com/in/ngnanhthu204', phone: '+84 705 441 776', location: 'Ho Chi Minh City, Viet Nam' };
+    const person = this.props.person || { email: 'ngnanhthu204@gmail.com', linkedin: 'https://www.linkedin.com/in/ngnanhthu204/', linkedinLabel: 'linkedin.com/in/ngnanhthu204', phone: '+84 705 441 776', location: 'Ho Chi Minh City, Viet Nam' };
     return {
       person, phoneHref: (person.phone || '').replace(/\s/g, ''),
-      catRef: this.catRef,
-      meadowSrc: window.pfAsset ? window.pfAsset('assets/images/site/footer-meadow.jpg') : 'assets/images/site/footer-meadow.jpg',
-      catSrc: window.pfAsset ? window.pfAsset('assets/images/site/footer-cat.png') : 'assets/images/site/footer-cat.png',
+      wordmark: this.wordmark(), lineCatRef: this.lineCatRef,
       year: new Date().getFullYear(),
       topRef: this.topRef,
       toTop: () => {

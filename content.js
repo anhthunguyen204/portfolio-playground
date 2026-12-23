@@ -11,31 +11,37 @@ window.PF_CONTENT = {
     statement: "I approach design with a product mindset — focusing not just on visuals, but on solving meaningful problems for both users and the business.",
     aboutHeadline: "I build thoughtful user experiences that align with business and user needs.",
     about: [
-      "I'm a UX/UI Designer with 5 years of experience, based in Ho Chi Minh City. I've worked on AI-driven SaaS, B2B, and B2C products across eCommerce, Agritech, and Fintech domains.",
-      "My experience covers the full product design lifecycle — from analyzing business logic and understanding user needs, to translating insights into user flows, wireframes, and high-fidelity prototypes.",
-      "I am proficient in Figma and have a solid understanding of design principles and best practices. I'm especially passionate about data-driven design and have enjoyed working on AI-driven products, which keeps me up-to-date with new methodologies and research trends to create innovative solutions."
+      "I’m a Product Designer based in Ho Chi Minh City, with 5 years of experience. I’ve moved between very different industries, and each one meant learning the business quickly before designing for it.",
+      "I like to start with the messy part. I map the logic, write down the edge cases, and only then draw screens. After that, I check the result with real people.",
+      "The way I work keeps changing too. AI is now part of my daily process, from exploring ideas to building prototypes. I pick up new tools quickly, keep the ones that help, and stay responsible for every decision."
     ],
     motto: "Design is a journey, not a destination. Keep growing, stay updated, and let feedback guide you forward.",
     domains: ["Fintech", "Agritech", "eCommerce", "AI SaaS"],
     // Résumé: replace the PDF at this path (or change the path) to update it everywhere.
     resume: { url: "assets/resume/Thu-Nguyen-Resume.pdf", fileName: "Thu-Nguyen-Resume.pdf" },
     aiWorkflow: {
-      intro: "How I use AI across the product design process: to organize information, explore options faster, and prepare better tests. The decisions, and the evidence behind them, stay with me and the team.",
+      intro: "AI makes the work faster. Framing the problem, shaping the flow, judging what is good and testing it with users is still my job.",
       note: "An illustrative workflow, not the results of a specific project.",
+      // Loop diagram at the top of the AI section: the agent in the middle, platform types around it.
+      loop: {
+        center: "AI agent", centerSub: "Speeds up the work", cursor: "Directed by me",
+        left: "Task tracker", top: "Spec docs", right: "Design tool", bottom: "User testing"
+      },
       // AI toolkit chips under the workflow cards — add or remove names here.
-      tools: ["Claude Design", "Claude Code", "Figma Make", "ChatGPT"],
+      tools: ["Claude", "Notion", "Figma"],
       flow: [
         { n: "01", title: "Research & Synthesis", sub: "Organize information · Explore hypotheses" },
         { n: "02", title: "Design & Prototype", sub: "Explore solutions · Create alternatives" },
         { n: "03", title: "Collaborate & Validate", sub: "Prepare UT / A/B · Collect real evidence" },
         { n: "04", title: "Iterate & Improve", sub: "Evaluate findings · Refine the design", last: true }
       ],
-      // Short copy shown on the homepage cards (the detailed blocks below are kept for reference).
+      // Skill cards under the diagram. `ai` is the part AI speeds up; `proof` links to the case study that shows the skill.
+      cardsTitle: "What I bring as a product designer",
       cards: [
-        { n: "01", lead: "AI-assisted", rest: "Research", body: "Use AI to synthesize research notes, cluster feedback, and surface patterns. Verify every insight against the original evidence.", hl: "surface patterns" },
-        { n: "02", lead: "AI-powered", rest: "Exploration", body: "Generate alternative user flows, UI concepts, and copy variations. Use AI-assisted Design-to-Code workflows to turn promising concepts into functional prototypes, while retaining ownership of final design decisions.", hl: "Design-to-Code" },
-        { n: "03", lead: "AI-enabled", rest: "Collaboration", body: "Turn product hypotheses into structured test plans, discussion points, and A/B test variations with PMs, BAs, and developers.", hl: "structured test plans" },
-        { n: "04", lead: "Human-validated", rest: "Design", body: "Use AI to accelerate iteration, but rely on real user feedback and experiment data to validate design decisions.", hl: "real user feedback" }
+        { title: "Problem framing", body: "I work through the business logic, user needs and constraints before drawing any screen.", ai: "Sorts notes and drafts research questions", proof: "Paykit onboarding", href: "#/work/paykit-onboarding" },
+        { title: "Flows & edge cases", body: "I turn complex rules into clear flows and write the edge cases down before development starts.", ai: "Drafts alternative flows to compare", proof: "Paykit payout accounts", href: "#/work/paykit-payout" },
+        { title: "Visual & system design", body: "I decide what fits the brand and the design system, and refine it until the details hold together.", ai: "Generates UI options and prototypes", proof: "SSSMarket design system", href: "#/work/sssmarket" },
+        { title: "Testing with users", body: "I test designs with real people and let what they do decide the next version.", ai: "Prepares test plans and groups findings", proof: "Lumin, about 100 participants", href: "#/work/lumin-experience" }
       ],
       blocks: [
         { n: "01", title: "AI-assisted research & synthesis",
@@ -59,7 +65,7 @@ window.PF_CONTENT = {
         right: { title: "From users & experiments", items: ["Observed behaviour", "Test results", "Validated insights"] }
       }
     },
-    email: "ngnanhthu@gmail.com",
+    email: "ngnanhthu204@gmail.com",
     phone: "+84 705 441 776",
     linkedin: "https://www.linkedin.com/in/ngnanhthu204/",
     linkedinLabel: "linkedin.com/in/ngnanhthu204",
@@ -71,21 +77,28 @@ window.PF_CONTENT = {
       { src: "assets/images/instax/01-station.jpg", alt: "Illustrated portrait of Thư making a peace sign on a train platform", caption: "Little moments" },
       { src: "assets/images/instax/02-stone-wall.jpg", alt: "Illustrated portrait of Thư smiling in front of a stone wall with ivy", caption: "Somewhere in the city" },
       { src: "assets/images/instax/03-desk.jpg", alt: "Thư's desk at night: open book, laptop, headphones, a stack of books, a Monstera and a “stay golden” neon sign", caption: "Creative process" },
-      { src: null, alt: "", caption: "Weekend memories" },
+      { src: "assets/images/instax/04-cat-piano.jpg", alt: "Thư’s tabby cat lying on top of a digital piano next to handwritten notes on a sheet of music", caption: "My practice partner" },
       { src: null, alt: "", caption: "A little inspiration" },
       { src: null, alt: "", caption: "Life outside the screen" },
       { src: null, alt: "", caption: "On repeat" },
       { src: null, alt: "", caption: "Collecting moments" }
     ],
+    // Work history on the About page, taken from the résumé PDF (newest first). links → case studies on this site.
+    experience: [
+      { period: "Jun 2025 – Present", role: "UX/UI Designer", company: "Designveloper", body: "Collaborative document editing for AgreementGen, a document automation platform by Lumin, a New Zealand-based company with 100M+ users.", links: [{ label: "Lumin AgreementGen", href: "#/work/lumin-agreementgen" }] },
+      { period: "Oct 2023 – Apr 2025", role: "Product Designer", company: "Vidiva", body: "Paykit, a payment gateway for small businesses: merchant onboarding, payouts and member management, with flowcharts and PRDs.", links: [{ label: "Paykit onboarding", href: "#/work/paykit-onboarding" }] },
+      { period: "Jun 2023 – Oct 2023", role: "UX/UI Designer, freelance", company: "ENFARM Agritech", body: "The enfarm mobile app from scratch, connected to field sensors that help farmers monitor crop health.", links: [{ label: "Enfarm", href: "#/work/enfarm" }] },
+      { period: "Mar 2022 – Sep 2023", role: "UX/UI Designer", company: "ThinkPrompt × SSSMarket", body: "BizChat and Doctranslate, two AI products, and 5+ key features of the SSSMarket secondhand fashion app.", links: [{ label: "Doctranslate", href: "#/work/doctranslate" }, { label: "SSSMarket", href: "#/work/sssmarket" }] }
+    ],
     beyond: [
-      { title: "Web development", body: "I've been self-teaching HTML, CSS, and website hosting on platforms like GitHub and Vercel / Netlify while working on my own portfolio site. I also designed and built Loluli's e-commerce website for mom and baby products using WordPress, with CMS management and online payment integration.", links: [{ label: "Portfolio site", href: "https://thuxdesign.netlify.app/" }, { label: "loluli.com.vn", href: "https://loluli.com.vn/" }] },
-      { title: "Lifelong learning", body: "Curious about the bigger picture, I've been diving into Product Management and Data Analysis through online courses. It's early days, but these learnings are already reshaping how I think about users, problems, and systems.", links: [] },
-      { title: "Continuous reading", body: "Reading helps me stay updated with the latest trends, ideas, and knowledge. I regularly follow channels like books and Substack.", links: [{ label: "Substack", href: "https://substack.com/@ngnanhthu204" }] }
+      { title: "I test what AI can do", body: "I keep trying new AI tools to learn what they can and can’t do, then use what works in the products I’m designing. Some of those tests become small, playful things, like the turntable and the tiny bookshop café in my Playground.", links: [] },
+      { title: "I’m learning the piano", body: "A little over a year in, and I play whenever I have free time. It’s a good reminder of how it feels to be a beginner, which is where every new user starts.", links: [] },
+      { title: "Cats and books", body: "You may have noticed the cats around this site. They’re here because I’m a cat owner. When I read, I like books about why people do what they do, such as The Tipping Point by Malcolm Gladwell.", links: [{ label: "Substack", href: "https://substack.com/@ngnanhthu204" }] }
     ],
     skills: {
       expertise: ["User Interface Design", "User Research", "Interaction Design", "Prototyping", "Wireframing", "Usability Testing", "User Flow", "Information Architecture", "Sitemap", "Web Design", "Design System", "Desk Research"],
-      tools: ["Figma", "FigJam", "Miro", "Notion", "Asana", "Adobe Photoshop", "Adobe Illustrator", "Adobe Premiere", "Adobe Creative Suite", "Claude Design"],
-      other: ["Product Requirement Document", "Activity Diagram", "HTML/CSS", "Web Hosting (WordPress, Vercel)"]
+      tools: ["Figma", "FigJam", "Claude", "ChatGPT", "Linear", "Jira", "Notion", "Miro"],
+      other: ["Designing AI features", "AI-assisted prototyping", "Reviewing AI output"]
     }
   },
 
@@ -105,10 +118,91 @@ window.PF_CONTENT = {
       //   thumbnail: "assets/playground/….png", thumbnailAlt: "…", projectUrl: "https://…", sourceUrl: "https://github.com/…", featured: true }
     ]
   },
+  // Homepage grouping. Cards keep the order of `projects`; a project not listed here joins the last group.
+  // size: "large" = two cards per row, "small" = three.
+  workGroups: [
+    { title: "Lumin", meta: "AI SaaS · 100M+ users", years: "2025 – present", size: "large", ids: ["lumin-experience", "lumin-agreementgen"] },
+    { title: "Paykit", meta: "Fintech", years: "2023 – 2025", size: "large", ids: ["paykit-onboarding", "paykit-payout"] },
+    { title: "Earlier work", meta: "Agritech, AI and eCommerce", years: "2022 – 2023", size: "small", ids: ["enfarm", "doctranslate", "sssmarket", "bim"] }
+  ],
   projects: [
-    // Lumin projects: entries + animated code-built thumbnails only (thumb: 'lumin-agreement' | 'lumin-experience',
-    // see PfProjectPreview.dc.html). PLACEHOLDER copy marked below; replace summary / year / domain / sections
-    // when the case studies are written.
+    // Lumin projects: code-built thumbnails (thumb: 'lumin-agreement' | 'lumin-experience', see PfProjectPreview.dc.html).
+    // Array order = order on the homepage. `more: true` tucks a project behind the "View more" button.
+    {
+      id: "lumin-experience",
+      stat: { value: "~100", label: "people in prototype testing" }, // number shown on the homepage card
+      short: "Lumin Experience",
+      title: "Enhancing the Lumin Experience Through Information Architecture",
+      client: "Lumin",
+      domain: "Product Experience Optimization",
+      year: "2026",
+      tags: ["UX Research", "Information Architecture", "Usability Testing", "A/B Testing"],
+      fullSummary: true,
+      summary: "Audited Lumin's existing product experience, redesigned its information architecture, and validated design concepts through internal and external prototype testing with approximately 100 participants. Used research insights to inform subsequent A/B testing on the live product.",
+      cover: "Lumin Experience",
+      thumb: "lumin-experience",
+      placeholder: true,
+      timeline: "2026",
+      platform: "Web application",
+      url: "https://www.luminpdf.com/", urlLabel: "luminpdf.com",
+      role: ["UX audit", "Information architecture", "Prototype testing", "UX/UI design"],
+      team: [],
+      metrics: [
+        { value: "100M+", label: "Lumin users worldwide" }, // public figure from Lumin, Dec 2024
+        { value: "~100", label: "Participants in internal and external prototype testing" },
+        { value: "2 stages", label: "Prototype testing first, then A/B testing on the live product" }
+      ],
+      gaps: [],
+      sections: [
+        { label: "Context", title: "Several products in one place", blocks: [
+          { t: "p", text: "Lumin began with PDF documents and now has more than 100 million users. Today the same workspace also holds agreements, e-signatures, templates, AI help and connected apps. As a product grows this way, its structure decides whether people can find what it offers." },
+          { t: "p", text: "This project looked at the product as a whole: how it is organized, what it is called, and how people move between its parts." }
+        ]},
+        { label: "Approach", title: "Decide with evidence, step by step", blocks: [
+          { t: "p", text: "Navigation affects everyone who uses the product, so a wrong change is expensive. I worked in steps, each one reducing the risk of the next." },
+          { t: "cards", items: [
+            { k: "Step 1", title: "Audit", body: "Review the existing experience and map how it is organized." },
+            { k: "Step 2", title: "Restructure", body: "Redesign the information architecture and turn it into concepts." },
+            { k: "Step 3", title: "Prototype testing", body: "Try the concepts with people inside and outside the company." },
+            { k: "Step 4", title: "A/B testing", body: "Use what we learned to inform tests on the live product." }
+          ]}
+        ]},
+        { label: "Audit", title: "Mapping what was already there", blocks: [
+          { t: "p", text: "I audited the existing product before proposing anything new, using three questions:" },
+          { t: "list", items: [
+            "Can people tell where a feature lives before they click?",
+            "Do the names match the words people use for their own work?",
+            "Can people get back to recent work without searching for it?"
+          ]},
+          { t: "fig", label: "Audit — existing information architecture", caption: "", ratio: "16/9" }
+        ]},
+        { label: "New structure", title: "Organized around what people come to do", blocks: [
+          { t: "p", text: "The main navigation gives each kind of work its own place, and each area then groups its content in a consistent way." },
+          { t: "cards", items: [
+            { title: "Home", body: "Common tools first, then recent, starred and shared files, so people can start something new or pick up where they left off." },
+            { title: "Work areas", body: "Documents, Agreements, Sign and Templates each have a clear entry in the main navigation." },
+            { title: "Documents", body: "Files are grouped by workspace storage, team spaces and quick access." }
+          ]},
+          { t: "figrow", items: [
+            { label: "Navigation — before", ratio: "16/10" },
+            { label: "Navigation — after", ratio: "16/10" }
+          ], caption: "" },
+          { t: "fig", label: "New information architecture — sitemap", caption: "", ratio: "16/9" }
+        ]},
+        { label: "Testing", title: "About 100 people tried the prototypes", blocks: [
+          { t: "p", text: "I validated the concepts through prototype testing with approximately 100 participants. Internal sessions included people who know the product well. External sessions showed how the structure reads to people outside the company." },
+          { t: "figrow", items: [
+            { label: "Prototype used in testing", ratio: "16/10" },
+            { label: "Summary of findings", ratio: "16/10" }
+          ], caption: "" }
+        ]},
+        { label: "Live product", title: "From prototype to A/B test", blocks: [
+          { t: "p", text: "A prototype shows whether people understand a structure. It can't show how they behave in their daily work. The research insights therefore informed A/B testing on the live product." },
+          { t: "fig", label: "A/B test — variants compared", caption: "", ratio: "16/9" }
+        ]}
+      ]
+    },
+
     {
       id: "lumin-agreementgen",
       short: "Lumin AgreementGen",
@@ -122,25 +216,62 @@ window.PF_CONTENT = {
       cover: "Lumin AgreementGen",
       thumb: "lumin-agreement",
       placeholder: true,
-      role: [], team: [], metrics: [], gaps: [], sections: []
+      timeline: "2026",
+      platform: "Web application",
+      url: "https://www.luminpdf.com/generate/", urlLabel: "luminpdf.com",
+      role: ["UX/UI design", "Workflow design", "Interaction design", "Prototyping"],
+      team: [], metrics: [],
+      gaps: [],
+      sections: [
+        { label: "Context", title: "From a prompt to an agreement people can sign", blocks: [
+          { t: "p", text: "AgreementGen is Lumin's AI assistant for creating agreements. People describe what they need, or bring an existing PDF, and get a document they can keep editing. It sits next to Lumin's PDF editor and e-signature tools, so an agreement can go from first draft to signature in one product." },
+          { t: "p", text: "I design the experience around that AI: how a draft becomes a well-structured contract, how people make it their own, and how it gets ready to be signed." }
+        ]},
+        { label: "Challenge", title: "A generated draft is only the start", blocks: [
+          { t: "p", text: "AI can produce pages of text quickly. An agreement still has to be correct, look professional and reach the right people. That gave the design three jobs:" },
+          { t: "cards", items: [
+            { title: "Give it structure", body: "Help people build a contract with clear sections instead of handing them one long block of text." },
+            { title: "Keep people in control", body: "Let them review and change anything the AI wrote, down to a single element." },
+            { title: "Get it ready to sign", body: "Make it clear who signs, who only views, and what is still missing before sending." }
+          ]}
+        ]},
+        { label: "Workflow", title: "Four steps, one document", blocks: [
+          { t: "p", text: "I designed the workflow around the document itself, so people keep working on the same agreement from the first draft until it is ready to send." },
+          { t: "cards", items: [
+            { k: "Step 1", title: "Create", body: "Start from a description or an existing document, and get a structured first draft." },
+            { k: "Step 2", title: "Customize", body: "Edit the text and adjust document elements to fit the deal and the brand." },
+            { k: "Step 3", title: "Add people", body: "Set up signers and viewers." },
+            { k: "Step 4", title: "Prepare", body: "Place the fields, check the agreement and get it ready for signing." }
+          ]},
+          { t: "fig", label: "User flow — create, customize, add people, prepare", caption: "", ratio: "16/9" }
+        ]},
+        { label: "Editor", title: "Editing what the AI wrote", blocks: [
+          { t: "p", text: "The draft opens in an editor that works like a familiar word processor, with AI help alongside it. People can ask for a change or make it by hand, and customize the elements that make up the document." },
+          { t: "fig", label: "AgreementGen editor — document and AI assistant", caption: "", ratio: "16/10" },
+          { t: "figrow", items: [
+            { label: "Customizing a document element", ratio: "16/10" },
+            { label: "Asking AI for a change", ratio: "16/10" }
+          ], caption: "" },
+          { t: "p", text: "Agreements are rarely written alone, so I also designed collaborative editing for teams working on the same document." }
+        ]},
+        { label: "Signers & viewers", title: "Making roles clear before sending", blocks: [
+          { t: "p", text: "Sending an agreement to the wrong person, or with the wrong role, is hard to take back. The setup step separates the two roles so people can check them before anything leaves the product." },
+          { t: "cols", left: { title: "Signers", items: ["Need to act on the document", "Have fields to complete and sign"] }, right: { title: "Viewers", items: ["Need to see the document", "Have nothing to sign"] } },
+          { t: "fig", label: "Setting up signers and viewers", caption: "", ratio: "16/10" }
+        ]},
+        { label: "Process", title: "Testing ideas early with Claude", blocks: [
+          { t: "p", text: "Before refining screens in Figma, I used Claude to turn ideas into quick prototypes. Clicking through a rough version made it easier to judge the flow, and to drop weak ideas before spending time on details." },
+          { t: "figrow", items: [
+            { label: "Quick prototype", ratio: "16/10" },
+            { label: "Final design in Figma", ratio: "16/10" }
+          ], caption: "" }
+        ]}
+      ]
     },
-    {
-      id: "lumin-experience",
-      short: "Lumin Experience",
-      title: "Enhancing the Lumin Experience Through Information Architecture",
-      client: "Lumin",
-      domain: "Product Experience Optimization",
-      year: "2026",
-      tags: ["UX Research", "Information Architecture", "Usability Testing", "A/B Testing"],
-      fullSummary: true,
-      summary: "Audited Lumin's existing product experience, redesigned its information architecture, and validated design concepts through internal and external prototype testing with approximately 100 participants. Used research insights to inform subsequent A/B testing on the live product.",
-      cover: "Lumin Experience",
-      thumb: "lumin-experience",
-      placeholder: true,
-      role: [], team: [], metrics: [], gaps: [], sections: []
-    },
+
     {
       id: "paykit-onboarding",
+      stat: { value: "7 → 2–3 days", label: "to approve a merchant’s payment method" }, // number shown on the homepage card
       short: "Paykit Onboarding",
       title: "Merchant onboarding & internal workflow automation",
       // card thumbnail: cover.webp is 1200×713 on a solid #A0FFBD field, so it is shown whole (contain) and the
@@ -155,6 +286,7 @@ window.PF_CONTENT = {
       team: ["Product Owner", "Product Designer", "Operations Executive", "Legal Manager", "Developers"],
       url: "https://paykit.vn/", urlLabel: "paykit.vn",
       tags: ["Fintech", "Internal system", "Payment methods"],
+      cardSummary: "A simpler merchant sign-up with new legal requirements built in, and an in-app request flow that replaced email.",
       summary: "Rethinking how merchants register on Paykit and how the Operations team approves their payment methods: a simpler onboarding flow with new legal requirements built in, and an in-app request workflow that replaced email.",
       cover: "Paykit cover — onboarding + Paykit OP mockup",
       metrics: [
@@ -162,10 +294,7 @@ window.PF_CONTENT = {
         { value: "3–5 min", label: "Registration time for individual and household businesses" },
         { value: "2 flows", label: "Original onboarding split into two business flows" }
       ],
-      gaps: [
-        "Outcomes don't say how they were measured (period, number of merchants). Add the source if you have it.",
-        "Drop-off is described as 'possibly' causing abandonment. Any funnel data from before/after would strengthen the problem."
-      ],
+      gaps: [],
       sections: [
         { label: "Context", title: "A payment gateway that runs on three platforms", blocks: [
           { t: "p", text: "Paykit is an online payment gateway that lets merchants accept payments quickly and securely, with free registration. The entire registration happens online in the Paykit app, where merchants integrate payment methods into their platforms and manage transactions and balances." },
@@ -249,26 +378,109 @@ window.PF_CONTENT = {
     },
 
     {
+      id: "paykit-payout",
+      short: "Payout Accounts",
+      title: "Payout account management",
+      client: "Paykit",
+      domain: "Fintech · Bank accounts",
+      year: "2024",
+      timeline: "Nov 2024 – Feb 2025 (3 months)",
+      platform: "Merchant mobile app, internal operations tool",
+      role: ["Business analysis", "UX/UI design", "Functional specification (FSD)", "User acceptance testing (UAT)"],
+      team: ["Product Owner", "Product Designer", "Operations Executive", "Legal Manager", "Developers"],
+      url: "https://paykit.vn/", urlLabel: "paykit.vn",
+      tags: ["Fintech", "FSD", "UAT"],
+      cardSummary: "Merchants manage the bank accounts they withdraw to, with an approval flow for Operations in the internal tool.",
+      summary: "Letting merchants add and manage the bank accounts they withdraw their balance to, and giving the Operations team an approval flow in the internal tool — with the edge cases written down before development started.",
+      cover: "Payout account management — app + Paykit OP",
+      metrics: [],
+      gaps: [],
+      sections: [
+        { label: "Context", title: "Merchants need somewhere to withdraw to", blocks: [
+          { t: "p", text: "Merchants accumulate a balance as their customers pay through Paykit, and need a bank account to withdraw it. Payout account management sits alongside balance management, top-up and payout: merchants add bank accounts, and Paykit's accounting team pays out to them." },
+          { t: "p", text: "Added accounts aren't active immediately — Operations must review and approve them first. So the feature also needed an approval flow in Paykit OP, the internal tool." },
+          { t: "list", items: [
+            "Business impact: shorten bank account collection during onboarding.",
+            "Business impact: self-managed payout accounts open the way to an automated payout flow, reducing Operations workload."
+          ]}
+        ]},
+        { label: "Roadmap", title: "Two phases", blocks: [
+          { t: "cards", items: [
+            { k: "Phase 1", title: "Payout account management", body: "Add, edit and delete payout accounts." },
+            { k: "Phase 2", title: "Payout request flow", body: "Add and edit payout accounts while making a payout request." }
+          ]}
+        ]},
+        { label: "Logic", title: "Rules before screens", blocks: [
+          { t: "p", text: "Requirements came from meetings with the Product Owner and Operations, documented for Tech and Product, with a workflow diagram across merchant, Paykit App, Paykit OP and system. The functional specification fixed the rules developers would implement:" },
+          { t: "cards", items: [
+            { title: "Adding", body: "Up to 5 payout accounts per merchant. The first account added becomes the default." },
+            { title: "Deleting", body: "With one account, the default can be deleted. With more than one, the default can't be deleted; regular accounts can." },
+            { title: "Locking", body: "If Operations locks the default account, it doesn't switch automatically — the merchant sets a new default." }
+          ]},
+          { t: "figrow", items: [
+            { label: "Flowchart — add payout account", ratio: "3/4" },
+            { label: "Flowchart — change default", ratio: "3/4" },
+            { label: "Flowchart — delete", ratio: "3/4" }
+          ], caption: "" },
+          { t: "figrow", items: [
+            { label: "Flowchart — approve / deny", ratio: "3/4" },
+            { label: "Flowchart — lock", ratio: "3/4" }
+          ], caption: "" }
+        ]},
+        { label: "Merchant app", title: "Add, set default, delete", blocks: [
+          { t: "p", text: "The add flow defines its error handling — account number doesn't exist, invalid number, error retrieving account information, duplicate account — along with bank search, input and deletion behaviour for the account number field, and user permissions." },
+          { t: "fig", label: "Add payout account — flow and error states", caption: "", ratio: "16/9" },
+          { t: "p", text: "The default payout account is the one that receives payouts when the payment cycle arrives." },
+          { t: "fig", label: "Change default payout account", caption: "", ratio: "16/9" },
+          { t: "fig", label: "Delete payout account — rules by account count", caption: "", ratio: "16/9" }
+        ]},
+        { label: "Internal tool", title: "Approval in Paykit OP", blocks: [
+          { t: "p", text: "Built on the existing design system's foundational components, with new components where needed. The list page's columns come from analysing the approval process with the Ops team; the status column reflects actions in both the merchant app and Paykit OP. Ops users can also add payout accounts manually." },
+          { t: "fig", label: "Paykit OP — payout account list", caption: "", ratio: "16/10" },
+          { t: "p", text: "The detail page shows different actions and activity history depending on the account's status." },
+          { t: "figrow", items: [
+            { label: "Detail — pending", ratio: "16/10" },
+            { label: "Detail — approved", ratio: "16/10" }
+          ], caption: "" }
+        ]},
+        { label: "Delivery", title: "Development and UAT", blocks: [
+          { t: "p", text: "During development I answered the Tech team's questions and followed up so the design logic was understood and implemented correctly." },
+          { t: "list", items: [
+            "Wrote test cases for functionality and user experience.",
+            "Ran two rounds of testing to find and resolve issues.",
+            "Reviewed and addressed defects with QA.",
+            "Verified fixes after release."
+          ]},
+          { t: "fig", label: "UAT test cases", caption: "", ratio: "16/9" }
+        ]},
+        { label: "Learnings", title: "Takeaways", blocks: [
+          { t: "cards", items: [
+            { title: "Balancing UX with operations", body: "Merchant usability and flexibility had to coexist with manual approval and compliance checks." },
+            { title: "Clear logic, fewer iterations", body: "Defined error handling, permissions and workflow logic reduced back-and-forth with developers." },
+            { title: "Designing for what's next", body: "The work laid the groundwork for automated payout flows." }
+          ]}
+        ]}
+      ]
+    },
+
+    {
       id: "enfarm",
       short: "Enfarm",
       title: "Enfarm — an AI-powered agritech app with IoT integration for Vietnamese farmers",
       client: "Enfarm",
       domain: "Agritech · AI + IoT",
-      year: "2024",
+      year: "2023",
       timeline: "Jun – Oct 2023",
       platform: "Mobile app, responsive website",
       role: ["UX/UI design"],
       team: ["1 Tech Lead / PO", "2 Back-end developers", "1 Front-end developer", "1 UX/UI designer"],
       url: "https://enfarm.com/", urlLabel: "enfarm.com",
       tags: ["Agritech", "MVP", "Field testing"],
+      cardSummary: "An app that turns soil-sensor data into fertilizer advice, for farmers with low tech familiarity.",
       summary: "Designing the MVP of an app that turns soil-sensor data into fertilizer recommendations — for farmers with low tech familiarity, who use their phones outdoors.",
       cover: "enfarm-thumbnail.png",
       metrics: [],
-      gaps: [
-        "Timeline reads 'June – Oct 2023 (6 months)', which is about 5 months, and the project is tagged 2024. Confirm dates.",
-        "Field testing is described but not quantified — number of rounds, farmers, or the issues found would help.",
-        "The team lists one UX/UI designer; confirm you were the sole designer so the page can say so."
-      ],
+      gaps: [],
       sections: [
         { label: "Context", title: "Sensors in the soil, advice on the phone", blocks: [
           { t: "p", text: "Enfarm uses AI and IoT to help farmers manage crops. Specialized hardware gathers real-time soil data; the app displays it and gives personalized advice, including the optimal type and amount of fertilizer. The aim is lower costs, higher yields, healthier soil and a more sustainable ecosystem." },
@@ -351,96 +563,53 @@ window.PF_CONTENT = {
     },
 
     {
-      id: "paykit-payout",
-      short: "Payout Accounts",
-      title: "Payout account management",
-      client: "Paykit",
-      domain: "Fintech · Bank accounts",
-      year: "2024",
-      timeline: "Nov 2024 – Feb 2025 (3 months)",
-      platform: "Merchant mobile app, internal operations tool",
-      role: ["Business analysis", "UX/UI design", "Functional specification (FSD)", "User acceptance testing (UAT)"],
-      team: ["Product Owner", "Product Designer", "Operations Executive", "Legal Manager", "Developers"],
-      url: "https://paykit.vn/", urlLabel: "paykit.vn",
-      tags: ["Fintech", "FSD", "UAT"],
-      summary: "Letting merchants add and manage the bank accounts they withdraw their balance to, and giving the Operations team an approval flow in the internal tool — with the edge cases written down before development started.",
-      cover: "Payout account management — app + Paykit OP",
+      id: "doctranslate",
+      stat: { value: "50,000+", label: "users within 6 months of launch" }, // number shown on the homepage card
+      short: "Doctranslate",
+      title: "Doctranslate.io — MVP of an AI document translation tool",
+      client: "Doctranslate.io",
+      domain: "SaaS · LLM",
+      year: "2023",
+      timeline: "Mar – Jul 2023 (4 months)",
+      platform: "Responsive web",
+      role: ["Website branding", "UI design from scratch", "User flows & wireframes", "Front-end collaboration", "Iteration from feedback"],
+      team: [],
+      url: "https://doctranslate.io/", urlLabel: "doctranslate.io",
+      tags: ["SaaS", "LLM", "MVP"],
+      cardSummary: "Branding and interface for the MVP of an AI tool that translates Word, Excel, PDF and PowerPoint files.",
+      summary: "Branding and interface, designed from scratch, for the MVP of a tool that translates Word, Excel, PDF and PowerPoint files with AI — tuned to the document's purpose.",
+      cover: "Doctranslate-thumbnail.png",
       metrics: [],
-      gaps: [
-        "Timeline is identical to the Merchant Onboarding project while this one is tagged 2024. Confirm dates.",
-        "The Notion 'Expectation' section describes the payment-method request flow (copied from onboarding?). I left it out.",
-        "No outcomes recorded. Even qualitative ones (fewer dev questions, UAT defects found) would help."
-      ],
+      gaps: [],
       sections: [
-        { label: "Context", title: "Merchants need somewhere to withdraw to", blocks: [
-          { t: "p", text: "Merchants accumulate a balance as their customers pay through Paykit, and need a bank account to withdraw it. Payout account management sits alongside balance management, top-up and payout: merchants add bank accounts, and Paykit's accounting team pays out to them." },
-          { t: "p", text: "Added accounts aren't active immediately — Operations must review and approve them first. So the feature also needed an approval flow in Paykit OP, the internal tool." },
-          { t: "list", items: [
-            "Business impact: shorten bank account collection during onboarding.",
-            "Business impact: self-managed payout accounts open the way to an automated payout flow, reducing Operations workload."
+        { label: "Context", title: "An hour per page is too long", blocks: [
+          { t: "p", text: "Doctranslate detects a document's language and translates it, with bilingual output and AI that adapts to the document's purpose — administration, email, books. The MVP covered customizable translation, summarization, a personal dictionary and downloads." },
+          { t: "p", text: "Translating a single page of simple content can take up to an hour; complex documents take longer. Doctranslate set out to cut that time and cost while keeping documents secure and results high quality." },
+          { t: "cols", left: { title: "User goal", items: ["Translate many documents accurately and efficiently, in the right language style for each type"] }, right: { title: "Business goal", items: ["A seamless process with fewer errors", "Increase conversion of visitors into registered users"] } }
+        ]},
+        { label: "Principles", title: "Three principles for an MVP", blocks: [
+          { t: "cards", items: [
+            { title: "Scalability", body: "Room for new features and use cases after the MVP." },
+            { title: "Simplicity", body: "A straightforward UI focused on ease of use and translation quality." },
+            { title: "Usability", body: "Intuitive interfaces, clear instructions, minimal cognitive load." }
           ]}
         ]},
-        { label: "Roadmap", title: "Two phases", blocks: [
-          { t: "cards", items: [
-            { k: "Phase 1", title: "Payout account management", body: "Add, edit and delete payout accounts." },
-            { k: "Phase 2", title: "Payout request flow", body: "Add and edit payout accounts while making a payout request." }
-          ]}
-        ]},
-        { label: "Logic", title: "Rules before screens", blocks: [
-          { t: "p", text: "Requirements came from meetings with the Product Owner and Operations, documented for Tech and Product, with a workflow diagram across merchant, Paykit App, Paykit OP and system. The functional specification fixed the rules developers would implement:" },
-          { t: "cards", items: [
-            { title: "Adding", body: "Up to 5 payout accounts per merchant. The first account added becomes the default." },
-            { title: "Deleting", body: "With one account, the default can be deleted. With more than one, the default can't be deleted; regular accounts can." },
-            { title: "Locking", body: "If Operations locks the default account, it doesn't switch automatically — the merchant sets a new default." }
-          ]},
-          { t: "figrow", items: [
-            { label: "Flowchart — add payout account", ratio: "3/4" },
-            { label: "Flowchart — change default", ratio: "3/4" },
-            { label: "Flowchart — delete", ratio: "3/4" }
-          ], caption: "" },
-          { t: "figrow", items: [
-            { label: "Flowchart — approve / deny", ratio: "3/4" },
-            { label: "Flowchart — lock", ratio: "3/4" }
-          ], caption: "" }
-        ]},
-        { label: "Merchant app", title: "Add, set default, delete", blocks: [
-          { t: "p", text: "The add flow defines its error handling — account number doesn't exist, invalid number, error retrieving account information, duplicate account — along with bank search, input and deletion behaviour for the account number field, and user permissions." },
-          { t: "fig", label: "Add payout account — flow and error states", caption: "", ratio: "16/9" },
-          { t: "p", text: "The default payout account is the one that receives payouts when the payment cycle arrives." },
-          { t: "fig", label: "Change default payout account", caption: "", ratio: "16/9" },
-          { t: "fig", label: "Delete payout account — rules by account count", caption: "", ratio: "16/9" }
-        ]},
-        { label: "Internal tool", title: "Approval in Paykit OP", blocks: [
-          { t: "p", text: "Built on the existing design system's foundational components, with new components where needed. The list page's columns come from analysing the approval process with the Ops team; the status column reflects actions in both the merchant app and Paykit OP. Ops users can also add payout accounts manually." },
-          { t: "fig", label: "Paykit OP — payout account list", caption: "", ratio: "16/10" },
-          { t: "p", text: "The detail page shows different actions and activity history depending on the account's status." },
-          { t: "figrow", items: [
-            { label: "Detail — pending", ratio: "16/10" },
-            { label: "Detail — approved", ratio: "16/10" }
-          ], caption: "" }
-        ]},
-        { label: "Delivery", title: "Development and UAT", blocks: [
-          { t: "p", text: "During development I answered the Tech team's questions and followed up so the design logic was understood and implemented correctly." },
-          { t: "list", items: [
-            "Wrote test cases for functionality and user experience.",
-            "Ran two rounds of testing to find and resolve issues.",
-            "Reviewed and addressed defects with QA.",
-            "Verified fixes after release."
-          ]},
-          { t: "fig", label: "UAT test cases", caption: "", ratio: "16/9" }
-        ]},
-        { label: "Learnings", title: "Takeaways", blocks: [
-          { t: "cards", items: [
-            { title: "Balancing UX with operations", body: "Merchant usability and flexibility had to coexist with manual approval and compliance checks." },
-            { title: "Clear logic, fewer iterations", body: "Defined error handling, permissions and workflow logic reduced back-and-forth with developers." },
-            { title: "Designing for what's next", body: "The work laid the groundwork for automated payout flows." }
-          ]}
+        { label: "Screens", title: "Key screens", blocks: [
+          { t: "decision", problem: "Visitors need to understand immediately that this is a document translation tool.", decision: "The home page puts the translation form above the fold and lets people translate without logging in, combining the introduction with the main feature." },
+          { t: "fig", label: "Home page", caption: "", ratio: "16/10" },
+          { t: "p", text: "The translation form offers two inputs: upload a document from the device, or type text directly." },
+          { t: "fig", label: "mockup-translation form.png", caption: "", ratio: "16/10" },
+          { t: "decision", problem: "Two kinds of users — immediate one-off needs and longer, less frequent use — and uncertainty about payment and credibility.", decision: "Two payment models: a Standard top-up package and a monthly subscription. A prominent banner offers instant chat with Doctranslate for help." },
+          { t: "fig", label: "mockup-credit-charge.png", caption: "Credit recharge page.", ratio: "16/10" },
+          { t: "p", text: "My Dictionary lets users with specific vocabulary needs build personal word lists for their translations." },
+          { t: "fig", label: "mockup-dictionary.png", caption: "", ratio: "16/10" }
         ]}
       ]
     },
 
     {
       id: "sssmarket",
+      stat: { value: "1M+", label: "app downloads" }, // number shown on the homepage card
       short: "SSSMarket",
       title: "SSSMarket — product growth: features, conversion and a brand refresh",
       client: "SSSMarket",
@@ -451,14 +620,12 @@ window.PF_CONTENT = {
       role: ["Research", "UX/UI design", "Core visual elements for the new branding", "Design system file and basic guidelines", "Iteration from feedback"],
       team: ["Nguyen Thi Anh Thu — UX/UI Designer", "Pham Quynh Anh — Product Manager", "Tran Le Minh Dang — UX/UI Designer"],
       url: "https://kenh14.vn/sssmarket-tu-tu-do-cua-gen-z-den-the-gioi-thoi-trang-ben-vung-20220720230452254.chn", urlLabel: "Press — Kenh14",
-      tags: ["eCommerce", "Design system", "Conversion"],
+      tags: ["eCommerce", "Conversion"],
+      cardSummary: "A secondhand shopping app past 1 million downloads: new visual identity, virtual fitting room and changes to discovery.",
       summary: "After passing 1 million downloads, a secondhand shopping app that blends shopping with content entered a growth phase: a rebuilt design system and visual identity, a virtual fitting room, and discovery changes aimed at a low conversion rate.",
       cover: "SSSMarket.png",
       metrics: [{ value: "1M+", label: "Downloads before the growth phase" }, { value: "20%", label: "Weekly team capacity dedicated to the design system" }],
-      gaps: [
-        "The conversion work reads as a plan — no shipped results or metrics after launch.",
-        "Fitting-room 'pros' come from early internal testing with a small group. Note how many people if known."
-      ],
+      gaps: [],
       sections: [
         { label: "Context", title: "Three objectives for a growth phase", blocks: [
           { t: "p", text: "Launched in late 2020, SSSMarket combines secondhand shopping with content-consuming behaviors. User feedback and data revealed new challenges after 1 million downloads; this phase addressed them." },
@@ -516,54 +683,8 @@ window.PF_CONTENT = {
     },
 
     {
-      id: "doctranslate",
-      short: "Doctranslate",
-      title: "Doctranslate.io — MVP of an AI document translation tool",
-      client: "Doctranslate.io",
-      domain: "SaaS · LLM",
-      year: "2023",
-      timeline: "Mar – Jul 2023 (4 months)",
-      platform: "Responsive web",
-      role: ["Website branding", "UI design from scratch", "User flows & wireframes", "Front-end collaboration", "Iteration from feedback"],
-      team: [],
-      url: "https://doctranslate.io/", urlLabel: "doctranslate.io",
-      tags: ["SaaS", "LLM", "MVP"],
-      summary: "Branding and interface, designed from scratch, for the MVP of a tool that translates Word, Excel, PDF and PowerPoint files with AI — tuned to the document's purpose.",
-      cover: "Doctranslate-thumbnail.png",
-      metrics: [],
-      gaps: [
-        "No outcomes. The stated business goal was converting visitors into registered users — any signal here would help.",
-        "Flows and wireframes are listed in your contribution but not shown.",
-        "Team composition isn't documented."
-      ],
-      sections: [
-        { label: "Context", title: "An hour per page is too long", blocks: [
-          { t: "p", text: "Doctranslate detects a document's language and translates it, with bilingual output and AI that adapts to the document's purpose — administration, email, books. The MVP covered customizable translation, summarization, a personal dictionary and downloads." },
-          { t: "p", text: "Translating a single page of simple content can take up to an hour; complex documents take longer. Doctranslate set out to cut that time and cost while keeping documents secure and results high quality." },
-          { t: "cols", left: { title: "User goal", items: ["Translate many documents accurately and efficiently, in the right language style for each type"] }, right: { title: "Business goal", items: ["A seamless process with fewer errors", "Increase conversion of visitors into registered users"] } }
-        ]},
-        { label: "Principles", title: "Three principles for an MVP", blocks: [
-          { t: "cards", items: [
-            { title: "Scalability", body: "Room for new features and use cases after the MVP." },
-            { title: "Simplicity", body: "A straightforward UI focused on ease of use and translation quality." },
-            { title: "Usability", body: "Intuitive interfaces, clear instructions, minimal cognitive load." }
-          ]}
-        ]},
-        { label: "Screens", title: "Key screens", blocks: [
-          { t: "decision", problem: "Visitors need to understand immediately that this is a document translation tool.", decision: "The home page puts the translation form above the fold and lets people translate without logging in, combining the introduction with the main feature." },
-          { t: "fig", label: "Home page", caption: "", ratio: "16/10" },
-          { t: "p", text: "The translation form offers two inputs: upload a document from the device, or type text directly." },
-          { t: "fig", label: "mockup-translation form.png", caption: "", ratio: "16/10" },
-          { t: "decision", problem: "Two kinds of users — immediate one-off needs and longer, less frequent use — and uncertainty about payment and credibility.", decision: "Two payment models: a Standard top-up package and a monthly subscription. A prominent banner offers instant chat with Doctranslate for help." },
-          { t: "fig", label: "mockup-credit-charge.png", caption: "Credit recharge page.", ratio: "16/10" },
-          { t: "p", text: "My Dictionary lets users with specific vocabulary needs build personal word lists for their translations." },
-          { t: "fig", label: "mockup-dictionary.png", caption: "", ratio: "16/10" }
-        ]}
-      ]
-    },
-
-    {
       id: "bim",
+      more: true,
       short: "BIM",
       title: "BIM — a pregnancy tracking app for maternal health care",
       client: "Academic project",
@@ -575,13 +696,11 @@ window.PF_CONTENT = {
       team: ["5 members"],
       url: "https://bimapp.vercel.app/", urlLabel: "bimapp.vercel.app",
       tags: ["Healthcare", "Research", "Prototyping"],
+      cardSummary: "An academic project: a pregnancy tracking app for Vietnamese moms, from trying to conceive to after birth.",
       summary: "An academic project from my design training: a pregnancy tracking app for Vietnamese moms — from trying to conceive through after birth — with fetal growth tracking, check-up reminders and a trusted knowledge hub.",
       cover: "Bim-thumbnail.png",
       metrics: [],
-      gaps: [
-        "Timeline is listed as 2 months for Jul – Sep. Confirm.",
-        "No usability testing of the prototype is documented."
-      ],
+      gaps: [],
       sections: [
         { label: "Context", title: "Built in training, run like a real project", blocks: [
           { t: "quote", text: "This was an academic project completed during my design training to practice the full UX/UI design process in a real-world context." },
@@ -621,13 +740,5 @@ window.PF_CONTENT = {
     }
   ],
 
-  audit: {
-    excluded: [{ title: "Furniture shopping website", note: "Listed in Featured Work with no content, category or date. Excluded until there's a case study." }],
-    global: [
-      "Résumé: the Notion button's file couldn't be read. Provide the PDF or link.",
-      "Images: all screenshots live in Notion with expiring links. Export them (or drop them into the image slots on each page).",
-      "Experience: '4 years' is stated, but employers, titles and dates aren't listed anywhere. Needed for an Experience timeline.",
-      "Positioning mentions AI-driven SaaS; only Doctranslate (LLM) and Enfarm (AI recommendations) evidence it."
-    ]
-  }
+  audit: { excluded: [], global: [] }
 };

@@ -69,15 +69,58 @@
   api.get = function () { return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; };
   api.primary = PRIMARY; api.neutral = NEUTRAL; api.system = SYSTEM; api.light = LIGHT; api.dark = DARK;
   api.tokens = function () { return api.get() === 'dark' ? DARK : LIGHT; };
-  api.set = function (t) {
+  api.set = function (t, instant) {
     var root = document.documentElement;
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!reduce) { root.classList.add('pf-theme-anim'); clearTimeout(api._tm); api._tm = setTimeout(function () { root.classList.remove('pf-theme-anim'); }, 300); }
+    if (!reduce && !instant) { root.classList.add('pf-theme-anim'); clearTimeout(api._tm); api._tm = setTimeout(function () { root.classList.remove('pf-theme-anim'); }, 300); }
     apply(t);
     try { localStorage.setItem(KEY, t); } catch (e) {}
     window.dispatchEvent(new CustomEvent('pf-theme', { detail: { theme: t } }));
   };
-  api.toggle = function () { api.set(api.get() === 'dark' ? 'light' : 'dark'); };
+  // Pixel reveal: the new theme spreads over the page as small squares, starting at the button that was pressed. The browser
+  // keeps a picture of the old theme (View Transitions API) while the live page, already in the new theme, is clipped to
+  // the squares drawn so far. Without that API, or with reduced motion, the theme simply changes.
+  var busy = false, REVEAL = 640;
+  api.toggle = function (from) {
+    var next = api.get() === 'dark' ? 'light' : 'dark';
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (busy) return;
+    if (!from || !document.startViewTransition || still || document.hidden) { api.set(next); return; }
+    busy = true;
+    var root = document.documentElement, r = from.getBoundingClientRect(), W = window.innerWidth, H = window.innerHeight;
+    var ox = r.left + r.width / 2, oy = r.top + r.height / 2;
+    var s = Math.max(24, Math.ceil(Math.sqrt(W * H / 900))), cols = Math.ceil(W / s), rows = Math.ceil(H / s);
+    var far = Math.hypot(Math.max(ox, W - ox), Math.max(oy, H - oy)), start = [];
+    // When each square begins (0 to 0.8 of the run): by distance from the button, with enough jitter for a ragged pixel edge.
+    for (var y = 0; y < rows; y++) for (var x = 0; x < cols; x++) {
+      var d = Math.hypot((x + 0.5) * s - ox, (y + 0.5) * s - oy) / far;
+      start.push(Math.min(0.8, d * 0.66 + Math.random() * 0.14 * Math.min(1, d * 6)));
+    }
+    var css = document.createElement('style');
+    var hold = 'html.pf-theme-reveal::view-transition-old(root){animation:none}html.pf-theme-reveal::view-transition-new(root){animation:pf-theme-hold ' + (REVEAL + 60) + 'ms linear both;mix-blend-mode:normal}@keyframes pf-theme-hold{from{opacity:1}to{opacity:1}}';
+    var frame = function (p) {
+      var out = '';
+      for (var y = 0; y < rows; y++) {
+        var run = -1;
+        for (var x = 0; x <= cols; x++) {
+          var q = x < cols ? (p - start[y * cols + x]) / 0.2 : 0;
+          if (q >= 1) { if (run < 0) run = x; continue; }
+          if (run >= 0) { out += 'M' + run * s + ' ' + y * s + 'h' + (x - run) * s + 'v' + (s + 0.5) + 'H' + run * s + 'z'; run = -1; }
+          if (q > 0) { var c = Math.ceil(s * (0.4 + 0.6 * q)), g = (s - c) / 2; out += 'M' + (x * s + g) + ' ' + (y * s + g) + 'h' + c + 'v' + c + 'h-' + c + 'z'; }
+        }
+      }
+      css.textContent = hold + "html.pf-theme-reveal::view-transition-new(root){clip-path:path('" + (out || 'M0 0h0z') + "')}";
+    };
+    frame(0); document.head.appendChild(css); root.classList.add('pf-theme-reveal');
+    var done = function () { busy = false; root.classList.remove('pf-theme-reveal'); css.remove(); };
+    var vt = document.startViewTransition(function () { api.set(next, true); return new Promise(function (ok) { setTimeout(ok, 40); }); }); // 40ms lets the logo and icons re-render
+    vt.ready.then(function () {
+      var t0 = performance.now();
+      var step = function (now) { var p = (now - t0) / REVEAL; if (p >= 1) { css.textContent = hold; return; } frame(Math.max(0, p)); requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }).catch(function () {});
+    vt.finished.then(done, done);
+  };
   window.pfTheme = api;
   window.addEventListener('storage', function (e) { if (e.key === KEY && (e.newValue === 'dark' || e.newValue === 'light')) { apply(e.newValue); window.dispatchEvent(new CustomEvent('pf-theme', { detail: { theme: e.newValue } })); } });
 })();

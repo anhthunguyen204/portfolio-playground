@@ -7,15 +7,15 @@
 </head>
 <body>
 <x-dc>
-<helmet><script src="./theme.js"></script><script src="./assets.js"></script><script src="./image-slot.js"></script><link rel="stylesheet" href="assets/fonts/fonts.css"></helmet>
+<helmet><script src="./theme.js?v=20261224"></script><script src="./assets.js"></script><script src="./image-slot.js"></script><link rel="stylesheet" href="assets/fonts/fonts.css"></helmet>
 <figure style="margin:0;display:flex;flex-direction:column;gap:12px;width:100%">
-  <div ref="{{ frameRef }}" style="position:relative;width:100%;aspect-ratio:{{ ratio }};border-radius:12px;overflow:hidden">
+  <div ref="{{ frameRef }}" style="position:relative;width:100%;aspect-ratio:{{ ratio }};border-radius:{{ radius }};overflow:hidden">
     <sc-if value="{{ hasAsset }}" hint-placeholder-val="{{ false }}"><img src="{{ assetSrc }}" alt="{{ alt }}" loading="lazy" decoding="async" style="display:block;width:100%;height:auto"></sc-if>
     <sc-if value="{{ noAsset }}" hint-placeholder-val="{{ false }}"><image-slot id="{{ slotId }}" shape="rect" fit="contain" placeholder="{{ label }}" style="position: absolute; inset: 0; width: 100%; height: 100%; background: var(--pf-surface)"></image-slot></sc-if>
   </div>
   <sc-if value="{{ hasCaption }}" hint-placeholder-val="{{ false }}">
     <figcaption style="display:flex;gap:10px;padding:0 2px;font-family:var(--pf-sans);font-size:14px;line-height:1.5;color:var(--pf-muted);max-width:70ch;text-wrap:pretty">
-      <span style="flex:none;width:6px;height:6px;border-radius:50%;background:var(--pf-accent);margin-top:8px"></span>
+      <span style="flex:none;width:6px;height:6px;background:var(--pf-accent);margin-top:8px"></span>
       <span>{{ caption }}</span>
     </figcaption>
   </sc-if>
@@ -56,9 +56,11 @@ class Component extends DCLogic {
   componentWillUnmount() { this.frameRef(null); }
   renderVals() {
     const id = this.props.slotId || 'pf-figure-demo';
+    const radius = this.props.radius || '2px';
     const assetPath = (window.PF_ASSETS || {})[id] || '';
     const assetSrc = assetPath && window.pfAsset ? window.pfAsset(assetPath) : assetPath;
     return {
+      radius,
       hasAsset: !!assetSrc, noAsset: !assetSrc, assetSrc, alt: this.props.caption || this.props.label || '',
       ratio: assetSrc ? 'auto' : (this.state.nat || this.props.ratio || '16/9'), frameRef: this.frameRef,
       slotId: this.props.slotId || 'pf-figure-demo', label: this.props.label || 'Screenshot',
