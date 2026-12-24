@@ -122,7 +122,8 @@
 
   function mount(cv) {
     var gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: true });
-    if (!gl) { cv.style.background = 'linear-gradient(135deg,#FFC4DF,#B79CFF)'; return function () {}; }
+    if (!gl) { cv.style.background = 'url(assets/images/y2k-computer.webp) center / contain no-repeat'; cv.style.cursor = 'default'; if (cv.nextElementSibling) cv.nextElementSibling.style.visibility = 'hidden'; // no WebGL: a still picture, no hint
+       return function () {}; }
     var mq = window.matchMedia('(prefers-reduced-motion: reduce)'), reduce = mq.matches;
     var sh = function (t, s) { var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.warn(gl.getShaderInfoLog(o)); return o; };
     var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); gl.useProgram(pr);
