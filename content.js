@@ -1,3 +1,4 @@
+window.PF_PUBLIC = true; // leave out picture frames that have no picture yet
 // Portfolio content — sourced from anh-thu-nguyen.notion.site/portfolio (fetched Oct 2026).
 // Copy is condensed for the web; facts, numbers and roles are kept as written in Notion.
 // Block types: p, list, cards, fig, figrow, quote, decision, cols, links, gap

@@ -7,7 +7,7 @@
 </head>
 <body>
 <x-dc>
-<helmet><script src="./theme.js?v=20261224c"></script><link rel="stylesheet" href="assets/fonts/fonts.css"></helmet>
+<helmet><script src="./theme.js?v=20261224d"></script><link rel="stylesheet" href="assets/fonts/fonts.css"></helmet>
 <sc-if value="{{ isPrimary }}" hint-placeholder-val="{{ true }}">
   <a href="{{ href }}" target="{{ target }}" onClick="{{ handleClick }}" style="display:inline-flex;align-items:center;gap:8px;min-height:{{ h }};padding:0 {{ px }};box-sizing:border-box;background:var(--pf-fg);color:var(--pf-bg);border:1px solid var(--pf-fg);border-radius:2px;font-family:var(--pf-sans);font-size:{{ fs }};font-weight:500;text-decoration:none;white-space:nowrap;transition:background-color 180ms cubic-bezier(.2,.7,.2,1),transform 140ms cubic-bezier(.2,.7,.2,1)" style-hover="background:var(--pf-fg-hover);color:var(--pf-bg);transform:translateY(-1px)" style-active="transform:scale(0.98);background:var(--pf-fg-hover)" style-focus="outline:2px solid var(--pf-focus);outline-offset:3px">{{ label }}<span aria-hidden="true">{{ arrowGlyph }}</span></a>
 </sc-if>

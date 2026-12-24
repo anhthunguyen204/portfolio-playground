@@ -38,16 +38,17 @@
 </head>
 <body>
 <x-dc>
-<helmet><script src="./theme.js?v=20261224c"></script><script src="./support-colors.js"></script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&amp;display=swap">
+<helmet><script src="./theme.js?v=20261224d"></script><script src="./support-colors.js"></script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&amp;display=swap">
 <template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#111111"></rect><text x="50" y="62" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="34" fill="#F5F5F5">TN</text><rect x="30" y="70" width="10" height="3" fill="#E53935"></rect></svg></template>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<script src="./content.js?v=20261224c"></script>
+<script src="./content.js?v=20261224d"></script>
 <script src="./assets.js"></script>
 <script src="./image-slot.js"></script>
-<script src="./cursor.js?v=20261224c"></script>
+<script src="./cursor.js?v=20261224d"></script>
 <script src="./tiny-worlds.js"></script>
 <script src="./play3d.js"></script>
+<script src="./y2k-computer.js?v=20261224d"></script>
 <script src="./color-image-lab.js"></script>
 <style>
 html,body{margin:0;padding:0;background:var(--pf-bg);color:var(--pf-fg);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -342,7 +343,10 @@ a:hover{color:var(--pf-accent)}
           <h1 id="play-title" aria-label="A playground for ideas." style="margin:0;font-weight:700;font-size:clamp(44px,6.4vw,92px);line-height:1.04;letter-spacing:-0.045em;color:var(--pf-fg);max-width:14ch">{{ playTyping }}</h1>
           <p style="margin:0;font-size:clamp(17px,1.5vw,20px);line-height:1.6;color:var(--pf-body);max-width:58ch;text-wrap:pretty">A collection of experiments, tiny products, and creative explorations at the intersection of design and technology. Some solve problems, some challenge conventions, and some exist simply to see what’s possible.</p>
         </div>
-        <div style="flex:0 1 auto;width:clamp(240px,34vw,440px);aspect-ratio:1;margin:0 auto;position:relative">{{ play3d }}</div>
+        <div style="flex:0 1 auto;width:min(100%,clamp(300px,38vw,500px));margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:4px">
+          <canvas ref="{{ y2kRef }}" tabindex="0" role="button" aria-label="A colourful pixel computer in 3D. Drag or use the arrow keys to turn it, press Enter to change what is on the screen." style="width:100%;aspect-ratio:1;display:block;touch-action:pan-y;outline:none;cursor:pointer" style-focus="outline:2px solid var(--pf-focus);outline-offset:-4px"></canvas>
+          <span aria-hidden="true" style="font-family:var(--pf-mono);font-size:12px;letter-spacing:0.02em;color:var(--pf-subtle);text-align:center">Drag to turn, click for more</span>
+        </div>
         </div>
       </section>
 
@@ -509,9 +513,11 @@ a:hover{color:var(--pf-accent)}
       </sc-if>
 
       <section aria-labelledby="play-close">
-        <div style="max-width:1200px;margin:0 auto;padding:clamp(56px,7vw,96px) clamp(20px,4vw,48px);display:flex;flex-direction:column;gap:12px">
+        <div style="max-width:1200px;margin:0 auto;padding:clamp(56px,7vw,96px) clamp(20px,4vw,48px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 48px">
+          <div style="flex:1 1 320px;display:flex;flex-direction:column;gap:12px">
           <h2 id="play-close" style="margin:0;font-size:clamp(22px,2.2vw,28px);font-weight:700;line-height:1.2;letter-spacing:-0.025em;color:var(--pf-fg)">Curiosity, made tangible.</h2>
           <p style="margin:0;font-size:16px;line-height:1.6;color:var(--pf-muted);max-width:52ch">Not every idea needs to become a product. Some just need to be explored.</p>
+          </div>
         </div>
       </section>
     </main>
@@ -794,7 +800,7 @@ a:hover{color:var(--pf-accent)}
                           <sc-for list="{{ b.items }}" as="si" hint-placeholder-count="3"><li style="display:grid;grid-template-columns:24px minmax(0,1fr);font-size:16px;line-height:1.55"><span style="width:12px;height:1px;background:var(--pf-accent);margin-top:13px"></span><span>{{ si }}</span></li></sc-for>
                         </ul>
                       </div>
-                      <dc-import name="PfFigure" slot-id="{{ b.slotId }}" label="{{ b.label }}" ratio="16/10" hint-size="100%,300px"></dc-import>
+                      <sc-if value="{{ b.hasPic }}" hint-placeholder-val="{{ true }}"><dc-import name="PfFigure" slot-id="{{ b.slotId }}" label="{{ b.label }}" ratio="16/10" hint-size="100%,300px"></dc-import></sc-if>
                     </div>
                   </sc-if>
                 </sc-for>
@@ -1251,6 +1257,11 @@ class Component extends DCLogic {
     T.forEach(([k]) => { o['p3Disp_' + k] = k === cur ? 'grid' : 'none'; });
     return o;
   }
+  // Playground hero: the pixel computer (y2k-computer.js). The earlier blossom sculpture (play3dEl) is kept below but no longer shown.
+  y2kRef = (el) => {
+    if (this._y2k) { this._y2k(); this._y2k = null; }
+    if (el && window.pfY2K) this._y2k = window.pfY2K.mount(el);
+  };
   vinylRef = this.lazy3d('p3v', 'vinyl');
   bookRef = this.lazy3d('p3b', 'bookstory');
   tinyRef = (el) => { if (el && window.pfTinyWorld) window.pfTinyWorld.mount(el); };
@@ -1825,7 +1836,7 @@ class Component extends DCLogic {
     const chip = (id, text, count) => ({ id, label: text, count, active: id === sel, idle: id !== sel, pressed: id === sel ? 'true' : 'false', onClick: pick(id) });
     return {
       playTyping: this.playTypingEl(),
-      play3d: this.play3dEl(),
+      y2kRef: this.y2kRef,
       playHasItems: all.length > 0,
       playFilters: [chip('all', 'All', all.length)].concat(cats.map(c => chip(c.id, c.label, all.filter(e => e.category === c.id).length))),
       playCats: cats,
@@ -2131,6 +2142,8 @@ void main(){
     })).filter(g => g.cards.length);
   }
   prepCase(p, idx, total, compact) {
+    // The public site sets PF_PUBLIC (in content.js) and leaves out picture frames that have no picture yet; here they stay, ready to fill.
+    const has = (id) => !window.PF_PUBLIC || !!(window.PF_ASSETS || {})[id];
     const sections = p.sections.map((s, si) => {
       const domId = 'sec-' + si;
       const blocks = s.blocks.map((b, bi) => {
@@ -2138,15 +2151,15 @@ void main(){
         const o = { ...b, isP: b.t === 'p', isList: b.t === 'list', isCards: b.t === 'cards', isFig: b.t === 'fig', isFigrow: b.t === 'figrow', isQuote: b.t === 'quote', isDecision: b.t === 'decision', isCols: b.t === 'cols', isLinks: b.t === 'links', isScreen: b.t === 'screen', slotId: base, caption: b.caption || '' };
         if (b.t === 'cards') o.items = b.items.map(c => ({ ...c, k: c.k || '' }));
         if (b.t === 'figrow') {
-          const n = b.items.length;
+          const n = b.items.filter((it, k) => has(base + '-' + k)).length || 1;
           const tall = b.items.some(i => i.ratio === '9/16' || i.ratio === '3/4' || i.ratio === '4/5');
-          o.items = b.items.map((it, k) => ({ ...it, slotId: base + '-' + k }));
+          o.items = b.items.map((it, k) => ({ ...it, slotId: base + '-' + k })).filter(it => has(it.slotId));
           o.gridCols = compact ? (tall && n > 2 ? 'repeat(2,minmax(0,1fr))' : 'minmax(0,1fr)') : 'repeat(' + n + ',minmax(0,1fr))';
         }
         if (b.t === 'cols') o.pair = [b.left, b.right];
-        if (b.t === 'screen') o.label = p.short + ' — ' + b.title + ' screen';
+        if (b.t === 'screen') { o.label = p.short + ' — ' + b.title + ' screen'; o.hasPic = has(base); }
         return o;
-      });
+      }).filter(b => !((b.isFig && !has(b.slotId)) || (b.isFigrow && !b.items.length)));
       return { ...s, n: String(si + 1).padStart(2, '0'), domId, blocks, go: () => this.scrollToId(domId) };
     });
     const q = p.quick, quickItems = q ? [{ k: 'Problem', text: q.problem }, { k: 'What I did', text: q.did }, { k: 'Result', text: q.result }].map((x, i) => ({ ...x, tone: i === 2 ? 'var(--pf-accent)' : 'var(--pf-subtle)', bg: i === 2 ? 'var(--pf-surface)' : 'var(--pf-card)' })) : [];
