@@ -38,14 +38,14 @@
 </head>
 <body>
 <x-dc>
-<helmet><script src="./theme.js?v=20261224b"></script><script src="./support-colors.js"></script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&amp;display=swap">
+<helmet><script src="./theme.js?v=20261224c"></script><script src="./support-colors.js"></script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&amp;display=swap">
 <template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#111111"></rect><text x="50" y="62" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="34" fill="#F5F5F5">TN</text><rect x="30" y="70" width="10" height="3" fill="#E53935"></rect></svg></template>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<script src="./content.js?v=20261224b"></script>
+<script src="./content.js?v=20261224c"></script>
 <script src="./assets.js"></script>
 <script src="./image-slot.js"></script>
-<script src="./cursor.js?v=20261224b"></script>
+<script src="./cursor.js?v=20261224c"></script>
 <script src="./tiny-worlds.js"></script>
 <script src="./play3d.js"></script>
 <script src="./color-image-lab.js"></script>
@@ -94,7 +94,39 @@ a:hover{color:var(--pf-accent)}
 .pf-rail{top:0;bottom:0;width:1px;background:var(--pf-line)}
 .pf-rail-l{left:max(48px,calc(50% - 600px))}.pf-rail-r{right:max(48px,calc(50% - 600px))}
 .pf-mark{width:7px;height:7px;background:var(--pf-accent);transition:opacity 160ms}
-.pf-mark-l{left:calc(max(48px,50% - 600px) - 3px)}.pf-mark-r{right:calc(max(48px,50% - 600px) - 3px)}</style></helmet>
+.pf-mark-l{left:calc(max(48px,50% - 600px) - 3px)}.pf-mark-r{right:calc(max(48px,50% - 600px) - 3px)}
+/* Contents list in a case study: the section being read is pink. */
+.pf-toc button{transition:color 160ms}
+.pf-toc button[aria-current]{color:var(--pf-accent)!important;font-weight:600!important}
+/* Case study body: contents take one quarter and the text three, on the same grid as the four facts above. Lines join up with the side rails. */
+@media (min-width:1024px){
+.pf-case{border:1px solid var(--pf-line);border-radius:2px}
+.pf-case>.pf-toc{padding:24px;box-sizing:border-box}
+.pf-case>:last-child{border-left:1px solid var(--pf-line);gap:0!important}
+.pf-case>:last-child section{padding:clamp(48px,5vw,72px) 24px;box-sizing:border-box;scroll-margin-top:68px!important}
+.pf-case>:last-child>:first-child{padding-top:24px}
+.pf-case>:last-child section+section,.pf-case>:last-child>*+*>section{border-top:1px solid var(--pf-line)}
+}
+/* Next project: the title link covers the whole block. */
+.pf-next-link::after{content:"";position:absolute;inset:0;z-index:2}
+.pf-next-link:focus-visible{outline:none}.pf-next-link:focus-visible::after{outline:2px solid var(--pf-focus);outline-offset:-4px}
+.pf-next-arrow{transition:transform 240ms cubic-bezier(.22,1,.36,1)}
+.pf-next:hover .pf-next-link,.pf-next:hover .pf-next-go{color:var(--pf-accent)!important}.pf-next:hover .pf-next-arrow{transform:translateX(6px)}
+@media (prefers-reduced-motion:reduce){.pf-next-arrow{transition:none}}
+/* "About me" tab in the bottom left corner, level with the back-to-top button. Only where the side margin is wide enough to hold it. The card slides in on hover or keyboard focus. */
+.pf-me{display:none}
+@media (min-width:1320px){.pf-me{position:fixed;left:0;bottom:clamp(16px,2.4vw,24px);z-index:40;display:flex;align-items:flex-end;font-family:var(--pf-sans);color:var(--pf-fg);text-decoration:none;pointer-events:none;outline:none;transform:translate(-260px,0);transition:transform 320ms cubic-bezier(.22,1,.36,1)}}
+.pf-me[data-off]{transform:translate(-306px,0);visibility:hidden;transition:transform 320ms cubic-bezier(.22,1,.36,1),visibility 0s 320ms}
+.pf-me:hover{color:var(--pf-fg)}
+.pf-me:hover,.pf-me:focus-visible{transform:translate(0,0)}
+.pf-me>span{pointer-events:auto;box-sizing:border-box;background:var(--pf-bg);border:1px solid var(--pf-line);border-left:0}
+.pf-me-card{display:block;width:260px;padding:16px;visibility:hidden;transition:visibility 0s 320ms}
+.pf-me:hover .pf-me-card,.pf-me:focus-visible .pf-me-card{visibility:visible;transition-delay:0s}
+.pf-me-tab{display:flex;flex-direction:column;align-items:center;gap:12px;width:44px;padding:6px 6px 16px;border-radius:0 2px 2px 0}
+.pf-me-label{writing-mode:vertical-rl;transform:rotate(180deg);font-size:14px;font-weight:600;line-height:1;transition:color 160ms}
+.pf-me:hover .pf-me-label,.pf-me:focus-visible .pf-me-label{color:var(--pf-accent)}
+.pf-me:focus-visible .pf-me-tab{box-shadow:inset 0 0 0 2px var(--pf-focus)}
+@media (prefers-reduced-motion:reduce){.pf-me,.pf-me-card,.pf-me-label{transition:none}}</style></helmet>
 <div hidden="" aria-hidden="true" data-pf-assets="" style="display:none">
   <video preload="none" muted="" data-pf-asset="assets/logo/logo-light.svg" src="assets/logo/logo-light.svg"></video>
   <video preload="none" muted="" data-pf-asset="assets/logo/logo-dark.svg" src="assets/logo/logo-dark.svg"></video>
@@ -603,12 +635,24 @@ a:hover{color:var(--pf-accent)}
             <span style="color:var(--pf-muted)">{{ cp.client }} · {{ cp.domain }}</span>
           </div>
           <h1 ref="{{ caseTitleRef }}" style="margin:0;font-family:var(--pf-sans);font-weight:700;font-size:var(--pf-case-title-size, clamp(34px,4.6vw,60px));line-height:1.08;letter-spacing:-0.04em;text-wrap:balance;overflow-wrap:anywhere">{{ cp.title }}</h1>
+          <sc-if value="{{ cp.hasQuick }}" hint-placeholder-val="{{ true }}">
+            <section aria-label="The short version" data-pf-quick="">
+              <div class="pf-joined" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0">
+                <sc-for list="{{ cp.quickItems }}" as="qi" hint-placeholder-count="3">
+                  <div style="display:flex;flex-direction:column;gap:10px;box-sizing:border-box;padding:clamp(18px,2vw,24px);border:1px solid var(--pf-line);border-radius:2px;background:{{ qi.bg }}">
+                    <h2 style="margin:0;font-family:var(--pf-mono);font-size:12px;font-weight:400;letter-spacing:0.02em;text-transform:uppercase;color:{{ qi.tone }}">{{ qi.k }}</h2>
+                    <p style="margin:0;font-size:16px;line-height:1.5;color:var(--pf-fg);text-wrap:pretty">{{ qi.text }}</p>
+                  </div>
+                </sc-for>
+              </div>
+            </section>
+          </sc-if>
           <div data-pf-cover="" style="border-radius:2px;overflow:hidden">
             <sc-if value="{{ cp.thumb }}" hint-placeholder-val="{{ false }}"><div style="pointer-events:none"><dc-import name="PfProjectPreview" project="{{ cp }}" layout="cover" hint-size="100%,600px"></dc-import></div></sc-if>
             <sc-if value="{{ cp.noThumb }}" hint-placeholder-val="{{ true }}"><dc-import name="PfFigure" slot-id="{{ cp.coverSlot }}" label="{{ cp.cover }}" ratio="16/9" radius="2px" hint-size="100%,600px"></dc-import></sc-if>
           </div>
           <p style="margin:0;font-family:var(--pf-sans);font-weight:400;font-size:clamp(18px,1.6vw,21px);line-height:1.6;color:var(--pf-body);max-width:56ch;text-wrap:pretty">{{ cp.summary }}</p>
-          <dl class="pf-joined" style="margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0">
+          <dl class="pf-joined" style="margin:0;display:grid;grid-template-columns:{{ factCols }};gap:0">
             <div style="display:flex;flex-direction:column;gap:10px;box-sizing:border-box;padding:clamp(18px,2vw,24px);border:1px solid var(--pf-line);border-radius:2px;background:var(--pf-card)">
               <dt style="font-family:var(--pf-mono);font-size:12px;font-weight:400;letter-spacing:0.02em;text-transform:uppercase;color:var(--pf-subtle)">My role</dt>
               <sc-for list="{{ cp.role }}" as="r" hint-placeholder-count="3"><dd style="margin:0;font-size:15px;line-height:1.45">{{ r }}</dd></sc-for>
@@ -652,9 +696,9 @@ a:hover{color:var(--pf-accent)}
           </div>
         </sc-if>
 
-        <div style="max-width:1200px;margin:0 auto;padding:clamp(72px,9vw,128px) clamp(20px,4vw,48px);display:grid;grid-template-columns:{{ caseCols }};gap:64px">
+        <div style="max-width:1200px;margin:0 auto;padding:clamp(72px,9vw,128px) clamp(20px,4vw,48px)"><div class="pf-case" style="display:grid;grid-template-columns:{{ caseCols }};gap:0">
           <sc-if value="{{ showToc }}" hint-placeholder-val="{{ true }}">
-            <nav aria-label="Case study sections" style="position:sticky;top:100px;align-self:start;display:flex;flex-direction:column;gap:4px">
+            <nav ref="{{ tocRef }}" class="pf-toc" aria-label="Case study sections" style="position:sticky;top:100px;align-self:start;display:flex;flex-direction:column;gap:4px">
               <span style="font-family:var(--pf-mono);font-size:12px;font-weight:400;letter-spacing:0.02em;text-transform:uppercase;color:var(--pf-subtle);padding-bottom:10px">Contents</span>
               <sc-for list="{{ cp.sections }}" as="ts" hint-placeholder-count="6">
                 <button type="button" onClick="{{ ts.go }}" style="display:flex;gap:12px;align-items:baseline;padding:7px 0;background:none;border:none;border-top:1px solid var(--pf-line);text-align:left;font-family:var(--pf-sans);font-size:14px;color:var(--pf-muted);cursor:pointer" style-hover="color:var(--pf-accent)" style-focus="outline:2px solid var(--pf-focus);outline-offset:2px">{{ ts.label }}</button>
@@ -759,16 +803,36 @@ a:hover{color:var(--pf-accent)}
           </div>
         </div>
 
-        <nav aria-label="Next project">
-          <a href="{{ nextHref }}" style="display:block;max-width:1200px;margin:0 auto;padding:clamp(48px,6vw,88px) clamp(20px,4vw,48px);color:var(--pf-fg);text-decoration:none;transition:color 160ms" style-hover="color:var(--pf-accent)" style-focus="outline:2px solid var(--pf-focus);outline-offset:-6px">
-            <span style="display:block;font-family:var(--pf-mono);font-size:12px;font-weight:400;letter-spacing:0.02em;text-transform:uppercase;color:var(--pf-muted);padding-bottom:20px">Next project · {{ next.client }}</span>
-            <span style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px"><span style="font-family:var(--pf-sans);font-weight:500;font-size:clamp(26px,3.4vw,44px);line-height:1.12;letter-spacing:-0.035em;max-width:20ch;text-wrap:balance">{{ next.title }}</span><span aria-hidden="true" style="font-size:clamp(24px,3vw,40px);line-height:1">→</span></span>
-          </a>
+        </div><nav aria-label="Next project" style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,48px) clamp(64px,8vw,112px)">
+          <div class="pf-next" style="position:relative;display:grid;grid-template-columns:{{ nextCols }};border:1px solid var(--pf-line);border-radius:2px;background:var(--pf-card);overflow:hidden">
+            <div style="display:flex;flex-direction:column;justify-content:space-between;gap:32px;box-sizing:border-box;padding:clamp(20px,2.6vw,32px)">
+              <span style="font-family:var(--pf-mono);font-size:12px;letter-spacing:0.02em;text-transform:uppercase;color:var(--pf-subtle)">Next project · {{ next.client }}</span>
+              <div style="display:flex;flex-direction:column;gap:12px">
+                <a class="pf-next-link" href="{{ nextHref }}" style="font-family:var(--pf-sans);font-weight:600;font-size:clamp(24px,2.4vw,32px);line-height:1.18;letter-spacing:-0.03em;color:var(--pf-fg);text-decoration:none;text-wrap:balance">{{ next.title }}</a>
+                <span style="font-size:16px;line-height:1.5;color:var(--pf-muted);text-wrap:pretty">{{ nextLine }}</span>
+              </div>
+              <span aria-hidden="true" class="pf-next-go" style="display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--pf-fg)">Read case study <span class="pf-next-arrow">→</span></span>
+            </div>
+            <div class="pf-next-pic" aria-hidden="true" inert="" style="pointer-events:none;overflow:hidden;min-width:0"><dc-import name="PfProjectPreview" project="{{ next }}" layout="cover" hint-size="100%,340px"></dc-import></div>
+          </div>
         </nav>
       </article>
     </main>
   </sc-if>
 
+  <sc-if value="{{ isCase }}" hint-placeholder-val="{{ false }}">
+    <div ref="{{ readCatRef }}" aria-hidden="true" style="position:fixed;top:0;left:0;right:0;height:69px;z-index:51;pointer-events:none;overflow:hidden"></div>
+  </sc-if>
+  <sc-if value="{{ showMeTab }}" hint-placeholder-val="{{ false }}">
+    <a class="pf-me" ref="{{ meRef }}" href="#/about" aria-label="About me">
+      <span class="pf-me-card"><img src="assets/images/about-illustrated.jpg" alt="" decoding="async" style="display:block;object-fit:cover;object-position:50% 12%;border-radius:2px;width:100%;height:150px">
+        <span style="display:block;margin:14px 0 6px;font-size:18px;font-weight:600;letter-spacing:-0.01em">Hi, I’m Thư</span>
+        <span style="display:block;font-size:14px;line-height:1.5;color:var(--pf-muted)">Product Designer in Ho Chi Minh City, with 5 years of experience.</span>
+        <span style="display:flex;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid var(--pf-line);font-size:14px;font-weight:500">More about me<span aria-hidden="true" style="color:var(--pf-accent)">→</span></span>
+      </span>
+      <span class="pf-me-tab"><img src="assets/images/about-illustrated.jpg" alt="" decoding="async" style="display:block;object-fit:cover;object-position:50% 12%;border-radius:2px;width:32px;height:32px"><span class="pf-me-label">About me</span></span>
+    </a>
+  </sc-if>
   <dc-import name="PfFooter" person="{{ person }}" hint-size="100%,420px"></dc-import>
   <span style="z-index:0" class="pf-rail pf-rail-l" aria-hidden="true"></span><span style="z-index:0" class="pf-rail pf-rail-r" aria-hidden="true"></span>
 
@@ -1486,6 +1550,115 @@ class Component extends DCLogic {
       }
     };
   }
+  // Contents list: marks the section whose heading was the last to pass the upper part of the window. Set on the DOM nodes
+  // directly, so scrolling never re-renders the page. Nothing is marked while the reader is still above the first section.
+  tocRef = (el) => {
+    if (this._tocOff) { this._tocOff(); this._tocOff = null; }
+    if (!el) return;
+    let raf = 0;
+    const sync = () => {
+      raf = 0;
+      const col = el.nextElementSibling, secs = col ? [...col.children].filter(n => n.tagName === 'SECTION' || n.querySelector(':scope > section')) : [];
+      const line = Math.max(140, window.innerHeight * 0.35);
+      let at = -1;
+      secs.forEach((n, i) => { if (n.getBoundingClientRect().top <= line) at = i; });
+      if (secs.length && col.getBoundingClientRect().bottom <= window.innerHeight * 0.8) at = secs.length - 1; // a short last section may never reach the line
+      el.querySelectorAll('button').forEach((b, i) => { if (i === at) b.setAttribute('aria-current', 'location'); else b.removeAttribute('aria-current'); });
+    };
+    const ask = () => { if (!raf) raf = requestAnimationFrame(sync); };
+    const ro = new ResizeObserver(ask); ro.observe(document.body);
+    window.addEventListener('scroll', ask, { passive: true }); window.addEventListener('hashchange', ask);
+    this._tocOff = () => { cancelAnimationFrame(raf); ro.disconnect(); window.removeEventListener('scroll', ask); window.removeEventListener('hashchange', ask); };
+    ask();
+  };
+  // Reading progress in a case study: the footer's pixel cat walks along the line under the header, as far as the reader has
+  // scrolled through the article, and sits down whenever it catches up. A thin pink line follows behind it. It leaves once the
+  // footer, with its own cat, comes into view. Decoration only: the page's own scrollbar carries the real progress.
+  readCatRef = (el) => {
+    if (this._readCat) { this._readCat(); this._readCat = null; }
+    if (el) this._readCat = this.createReadCat(el);
+  };
+  createReadCat(host) {
+    const cv = document.createElement('canvas'), ctx = cv.getContext && cv.getContext('2d'); if (!ctx) return null;
+    const line = document.createElement('div');
+    line.style.cssText = 'position:absolute;left:0;bottom:0;width:100%;height:2px;background:var(--pf-accent);transform-origin:0 50%;transform:scaleX(0)';
+    cv.width = 20; cv.height = 12;
+    cv.style.cssText = 'position:absolute;left:0;bottom:1px;width:40px;height:24px;display:block;image-rendering:pixelated';
+    host.style.opacity = '0'; host.style.transition = 'opacity 200ms';
+    host.append(line, cv);
+    // Same bitmaps as the footer cat. k = outline and eyes, o = coat, p = nose.
+    const side = ['..............k...k.', '.kk..........kokkkok', 'kok..........koooook', 'kok..........kokokok', 'kook.........koopook', '.kookkkkkkkkkoooook.', '..kooooooooooooookk.', '..kooooooooooooook..', '..kooooooooooooook..'];
+    const WALK = [
+      [...side, '..kookkookkkookook..', '..kok.kok..kok.kok..', '..kkk.kkk..kkk.kkk..'],
+      [...side, '..kkoookkkkkkoookk..', '...koook....koook...', '...kkkkk....kkkkk...']
+    ];
+    const sit = (eyes) => ['.....k.......k......', '....kok.....kok.....', '....kookkkkkook.....', '....koooooooook.....', '....' + eyes + '.....', '....koooopooook.....', '.....kkoooookk......', '....koooooooook.....', '....koooooooook..kk.', '....koooooooook.kok.', '....kookoookookkook.', '....kkkkkkkkkkkkkk..'];
+    const SIT = sit('kookoookook'), SHUT = sit('koooooooook');
+    const U = 2, CW = 20 * U, reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let x = 0, goal = 0, dir = 1, step = 0, timer = 0, raf = 0, shown = null, on = false, blink = 0, placed = false;
+    const draw = (rows, flip) => {
+      if (shown !== rows) {
+        shown = rows;
+        const cs = getComputedStyle(document.documentElement), v = (n, d) => cs.getPropertyValue(n).trim() || d;
+        const col = { k: v('--pf-fg', '#111'), o: v('--pf-primary-500', '#DE3E76'), p: v('--pf-primary-100', '#FBD9E5') };
+        ctx.clearRect(0, 0, 20, 12);
+        rows.forEach((r, j) => { for (let i = 0; i < 20; i++) if (col[r[i]]) { ctx.fillStyle = col[r[i]]; ctx.fillRect(i, j, 1, 1); } });
+      }
+      cv.style.transform = 'translate3d(' + x + 'px,0,0)' + (flip ? ' scaleX(-1)' : '');
+      line.style.transform = 'scaleX(' + ((x + CW / 2) / Math.max(1, host.clientWidth)).toFixed(4) + ')';
+    };
+    const tick = () => {
+      const d = goal - x, now = performance.now();
+      if (Math.abs(d) >= U) {
+        // A stroll when close, a run when the reader has jumped far ahead. Always whole bitmap squares.
+        dir = d > 0 ? 1 : -1;
+        x += dir * Math.min(Math.abs(d), Math.max(U, Math.round(Math.abs(d) * 0.16 / U) * U));
+        step++; draw(WALK[(step >> 1) % 2], dir < 0);
+      } else {
+        if (now > blink + 3200) blink = now + 170;
+        draw(now < blink ? SHUT : SIT, false);
+      }
+    };
+    const wake = () => {
+      const run = on && !document.hidden && !reduce.matches;
+      if (run && !timer) timer = setInterval(tick, 50); else if (!run && timer) { clearInterval(timer); timer = 0; }
+    };
+    const measure = () => {
+      raf = 0;
+      const art = document.querySelector('main article'); if (!art) return;
+      const W = host.clientWidth, vh = window.innerHeight, r = art.getBoundingClientRect(), len = r.height + r.top + window.scrollY - vh;
+      const p = len > 0 ? Math.min(1, Math.max(0, window.scrollY / len)) : 0;
+      goal = Math.round(p * (W - CW) / U) * U;
+      on = window.scrollY > 4 && r.bottom > vh - 180;
+      host.style.opacity = on ? '1' : '0';
+      if (!placed || reduce.matches || window.scrollY <= 4) { x = goal; placed = true; draw(SIT, false); }
+      wake();
+    };
+    const ask = () => { if (!raf) raf = requestAnimationFrame(measure); };
+    const recolor = () => { shown = null; if (!timer) draw(SIT, false); };
+    const ro = new ResizeObserver(ask); ro.observe(document.body);
+    window.addEventListener('scroll', ask, { passive: true }); window.addEventListener('resize', ask); window.addEventListener('pf-theme', recolor);
+    document.addEventListener('visibilitychange', wake); reduce.addEventListener('change', ask);
+    ask();
+    return () => {
+      clearInterval(timer); cancelAnimationFrame(raf); ro.disconnect();
+      window.removeEventListener('scroll', ask); window.removeEventListener('resize', ask); window.removeEventListener('pf-theme', recolor);
+      document.removeEventListener('visibilitychange', wake); reduce.removeEventListener('change', ask); line.remove(); cv.remove();
+    };
+  }
+  // Home already links to About in the hero, so there the "About me" tab waits until the hero has scrolled away.
+  meRef = (el) => {
+    if (this._meOff) { this._meOff(); this._meOff = null; }
+    if (!el) return;
+    const sync = () => {
+      const h = location.hash;
+      el.toggleAttribute('data-off', (h === '' || h === '#' || h === '#/') && window.scrollY < 420);
+    };
+    window.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('hashchange', sync);
+    this._meOff = () => { window.removeEventListener('scroll', sync); window.removeEventListener('hashchange', sync); };
+    sync();
+  };
   state = { playCat: 'all', pdfStatus: 'idle', resumeOpen: false, data: window.PF_CONTENT || null, page: 'home', pid: null, navRoute: 'home', w: typeof window !== 'undefined' ? window.innerWidth : 1280 };
 
   componentDidMount() {
@@ -1976,7 +2149,8 @@ void main(){
       });
       return { ...s, n: String(si + 1).padStart(2, '0'), domId, blocks, go: () => this.scrollToId(domId) };
     });
-    return { ...p, n: String(idx + 1).padStart(2, '0'), sections, hasTeam: (p.team || []).length > 0, hasMetrics: (p.metrics || []).length > 0, coverSlot: 'cover-' + p.id + '-case', noThumb: !p.thumb, gaps: p.gaps || [] };
+    const q = p.quick, quickItems = q ? [{ k: 'Problem', text: q.problem }, { k: 'What I did', text: q.did }, { k: 'Result', text: q.result }].map((x, i) => ({ ...x, tone: i === 2 ? 'var(--pf-accent)' : 'var(--pf-subtle)', bg: i === 2 ? 'var(--pf-surface)' : 'var(--pf-card)' })) : [];
+    return { ...p, quickItems, hasQuick: !!q, n: String(idx + 1).padStart(2, '0'), sections, hasTeam: (p.team || []).length > 0, hasMetrics: (p.metrics || []).length > 0, coverSlot: 'cover-' + p.id + '-case', noThumb: !p.thumb, gaps: p.gaps || [] };
   }
 
   heroWords() {
@@ -2014,7 +2188,7 @@ void main(){
       showSplinePreview: SHOW_SPLINE_PREVIEW, showColorLab: SHOW_COLOR_LAB, splineRef: this.splineRef, tinyRef: this.tinyRef, pbTrackRef: this.pbTrackRef, pbHandleRef: this.pbHandleRef, pbDown: this.pbDown, pbMove: this.pbMove, pbUp: this.pbUp, pbKey: this.pbKey, pbIndex: Math.round(this.pbP * 100), pbCount: this.pbN(), pbSingle: this.pbN() < 2 ? 'true' : 'false', pbLabel: this.pbText(this.pbP), pbLineRef: this.pbLineRef, pbClip1: this.pbClip(1, this.pbP), caseTitleRef: this.caseTitleRef, heroHlRef: this.heroHlRef, aiEdgeRef: this.aiEdgeRef, heroEqRef: this.heroEqRef, heroGradient: null /* plain white hero; this.heroGradientEl() brings the gradient back */, heroFieldRef: this.heroFieldRef, compact, resumeUrl, resumeFileName, pdfRef: this.pdfRef, pdfLoading: this.state.pdfStatus === 'loading', pdfError: this.state.pdfStatus === 'error', pdfPad: compact ? '12px' : '24px', resumeOpen: this.state.resumeOpen, openResume: this.openResume, closeResume: this.closeResume, backdropClick: (e) => { if (e.target === e.currentTarget) this.closeResume(); }, dialogRef: this.dialogRef, closeRef: this.closeRef, showOpenTab: !compact, modalPad: compact ? '0' : 'clamp(16px,4vh,40px) 24px', modalRadius: compact ? '0' : '2px', navRoute: this.state.navRoute, contactN: '05' };
     // The cursor's petal trail runs on the homepage only; cursor.js reads this attribute via closest().
     if (typeof document !== 'undefined') document.documentElement.toggleAttribute('data-cursor-trail', !!d && this.state.page === 'home');
-    if (!d) return { ...base, loading: true, ready: false, isHome: false, isAbout: false, isCase: false, isPlay: false };
+    if (!d) return { ...base, loading: true, ready: false, showMeTab: false, isHome: false, isAbout: false, isCase: false, isPlay: false };
 
     const P = d.projects;
     const num = i => String(i + 1).padStart(2, '0');
@@ -2030,7 +2204,7 @@ void main(){
     return {
       ...base,
       loading: false, ready: true,
-      isHome: page === 'home', isAbout: page === 'about', isCase: page === 'case', isPlay: page === 'playground',
+      showMeTab: page !== 'about', meRef: this.meRef, readCatRef: this.readCatRef, tocRef: this.tocRef, isHome: page === 'home', isAbout: page === 'about', isCase: page === 'case', isPlay: page === 'playground',
       ...(page === 'playground' ? Object.assign(this.playVals(d), this.p3Vals(), { vinylRef: this.vinylRef, bookRef: this.bookRef }) : {}),
       ...(page === 'home' ? (([a, b]) => ({ heroWord0: a, heroWord1: b }))(this.heroWords()) : {}),
       person: d.person,
@@ -2059,12 +2233,12 @@ void main(){
       moreWorkLabel: this.state.moreWork ? 'View less ↑' : 'View more ↓',
       toggleMoreWork: () => this.setState(s => ({ moreWork: !s.moreWork })),
       skillGroups: [{ title: 'Expertise', items: skills.expertise }, { title: 'Tools', items: skills.tools }, { title: 'Working with AI', items: skills.other }],
-      cp: cp || { sections: [], role: [], team: [], metrics: [], gaps: [] },
+      cp: cp || { quickItems: [], sections: [], role: [], team: [], metrics: [], gaps: [] },
       total: String(P.length).padStart(2, '0'),
       showGapPanel: !!cp && showGaps && cp.gaps.length > 0,
-      showToc: w >= 1024,
-      caseCols: w >= 1024 ? '200px minmax(0,1fr)' : 'minmax(0,1fr)',
-      next, nextHref
+      showToc: w >= 1024, factCols: w >= 1024 ? (cp && cp.hasTeam ? 'repeat(4,minmax(0,1fr))' : 'minmax(0,1fr) minmax(0,1fr) minmax(0,2fr)') : 'repeat(auto-fit,minmax(min(100%,200px),1fr))',
+      caseCols: w >= 1024 ? 'minmax(0,1fr) minmax(0,3fr)' : 'minmax(0,1fr)',
+      next, nextHref, nextCols: w >= 860 ? 'minmax(0,5fr) minmax(0,7fr)' : 'minmax(0,1fr)', nextLine: (next.quick && next.quick.problem) || next.summary || ''
     };
   }
 }

@@ -128,6 +128,7 @@ window.PF_CONTENT = {
     // Array order = order on the homepage. `more: true` tucks a project behind the "View more" button.
     {
       id: "lumin-experience",
+      quick: { problem: "As Lumin grew from PDF files into several products, people needed a clearer way to find things.", did: "Audited the whole experience, then gave each kind of work its own place in the navigation.", result: "About 100 people tried the prototypes, and what we learned shaped an A/B test on the live product." },
       stat: { value: "~100", label: "people in prototype testing" }, // number shown on the homepage card
       short: "Lumin Experience",
       title: "Enhancing the Lumin Experience Through Information Architecture",
@@ -203,6 +204,7 @@ window.PF_CONTENT = {
 
     {
       id: "lumin-agreementgen",
+      quick: { problem: "AI can draft an agreement quickly, but the draft still has to be correct, look right and reach the right people.", did: "Kept everything in one document, where people can change anything the AI wrote.", result: "One workflow in four steps, from the first draft to an agreement that is ready to sign." },
       short: "Lumin AgreementGen",
       title: "Designing an AI-Powered Agreement Creation Experience",
       client: "Lumin",
@@ -269,6 +271,7 @@ window.PF_CONTENT = {
 
     {
       id: "paykit-onboarding",
+      quick: { problem: "Merchant sign-up was long and complex, didn’t meet new legal requirements, and left Operations checking documents by hand.", did: "Let merchants fill in the form in any order, added agreement signing with facial recognition, and moved email requests into the app.", result: "Approval takes 2 to 3 days instead of 7. Smaller businesses can register in 3 to 5 minutes." },
       stat: { value: "7 → 2–3 days", label: "to approve a merchant’s payment method" }, // number shown on the homepage card
       short: "Paykit Onboarding",
       title: "Merchant onboarding & internal workflow automation",
@@ -377,6 +380,7 @@ window.PF_CONTENT = {
 
     {
       id: "paykit-payout",
+      quick: { problem: "Merchants needed a bank account on file to withdraw their balance, and Operations had to approve each one.", did: "Settled the rules first, such as limits, defaults and errors, then designed the merchant app and the approval tool around them.", result: "Released after two rounds of testing. Clear rules also meant less back and forth with developers." },
       short: "Payout Accounts",
       title: "Payout account management",
       client: "Paykit",
@@ -463,6 +467,7 @@ window.PF_CONTENT = {
 
     {
       id: "enfarm",
+      quick: { problem: "Farmers needed clear advice on fertilizer, in an app they could use outdoors with little tech experience.", did: "Designed a simple, icon-led app with large, high-contrast controls and short setup steps.", result: "Testing with farmers in the field led to a new home screen and a much simpler way to add a farm." },
       short: "Enfarm",
       title: "Enfarm — an AI-powered agritech app with IoT integration for Vietnamese farmers",
       client: "Enfarm",
@@ -562,6 +567,7 @@ window.PF_CONTENT = {
 
     {
       id: "doctranslate",
+      quick: { problem: "Translating a single page can take up to an hour, and complex documents take longer.", did: "Put the translation form at the top of the home page, so people can try it without logging in.", result: "50,000+ users within 6 months of launch." },
       stat: { value: "50,000+", label: "users within 6 months of launch" }, // number shown on the homepage card
       short: "Doctranslate",
       title: "Doctranslate.io — MVP of an AI document translation tool",
@@ -607,6 +613,7 @@ window.PF_CONTENT = {
 
     {
       id: "sssmarket",
+      quick: { problem: "The app had passed 1 million downloads and people browsed often, but fewer than expected went on to buy.", did: "Led the design system rebuild, designed a virtual fitting room, and added trust signals where shoppers hesitate.", result: "Early testers enjoyed the fitting room. It also showed us a limit: shops need clean product images." },
       stat: { value: "1M+", label: "app downloads" }, // number shown on the homepage card
       short: "SSSMarket",
       title: "SSSMarket — product growth: features, conversion and a brand refresh",
@@ -682,6 +689,7 @@ window.PF_CONTENT = {
 
     {
       id: "bim",
+      quick: { problem: "First-time moms in Vietnam had no single, trusted place to follow their pregnancy.", did: "Surveyed moms and studied competitors, then led the design of an app with tracking, reminders and a knowledge hub.", result: "A clickable prototype and a landing page that is online." },
       more: true,
       short: "BIM",
       title: "BIM — a pregnancy tracking app for maternal health care",
